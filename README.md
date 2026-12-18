@@ -11,14 +11,20 @@ This is a single static page: `index.html`. There is nothing to build or install
 3. Choose branch **main** and folder **/ (root)**, then save.
 4. After a minute the site is live at `https://monicafuller.github.io/little-simmer-co/`.
 
-## Connecting Mailchimp
+## Mailchimp signup
 
-The preorder form is ready for Mailchimp but not connected yet.
+The preorder form posts straight to your Mailchimp audience (the address is `MAILCHIMP_ACTION` near the bottom of `index.html`). It sends first name, last name, email and the jar choices. Mailchimp's hidden spam-protection field is included, so leave it in.
 
-1. In Mailchimp, create an **Embedded form** for your audience and copy its code.
-2. Find the `action="https://...list-manage.com/subscribe/post?u=...&id=..."` URL in that code.
-3. Paste that URL into `MAILCHIMP_ACTION` near the bottom of `index.html`.
-4. The form already uses Mailchimp's standard `FNAME` and `EMAIL` field names.
+Each scent has a Mailchimp group field (`mc` in the `SEASONS` list, like `group[23951][1]`):
+
+| Season | Group ID | Options |
+|---|---|---|
+| Christmas | 23951 | Cranberry Orange (1), Spiced Cider (2) |
+| Fall | 23952 | Pumpkin Spice (4), Orchard Pear (8) |
+| Spring | 23953 | Lemon Lavender (16), Rose Citrus (32) |
+| Summer | 23954 | Peach Ginger (64), Berry Mint (128) |
+
+If you add or rename a scent in Mailchimp, update its `mc` value and name in `index.html` to match.
 
 ## Changing seasons
 

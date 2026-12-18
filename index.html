@@ -162,6 +162,8 @@ details p{margin-top:10px;color:var(--muted);max-width:40rem}
 .perks li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:1.5px;background:var(--brass)}
 form{display:flex;flex-direction:column;gap:18px;background:var(--snow);color:var(--pine);border-radius:6px;padding:32px}
 label,legend{font-weight:600;font-size:.9rem}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:480px){.row2{grid-template-columns:1fr}}
 input[type=text],input[type=email]{width:100%;margin-top:6px;padding:13px 14px;border:1.5px solid var(--line);border-radius:3px;font:inherit;background:#fff;color:var(--pine)}
 input[type=text]:focus,input[type=email]:focus{border-color:var(--pine);outline:none;box-shadow:0 0 0 3px rgba(184,151,90,.4)}
 fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
@@ -387,14 +389,21 @@ form{outline:1px solid var(--brass);outline-offset:-10px}
         </ul>
       </div>
       <form id="signup-form" method="post" target="_blank" novalidate>
-        <div>
-          <label for="name">Name</label>
-          <input type="text" id="name" name="FNAME" autocomplete="name">
+        <div class="row2">
+          <div>
+            <label for="fname">First name</label>
+            <input type="text" id="fname" name="FNAME" autocomplete="given-name" required>
+          </div>
+          <div>
+            <label for="lname">Last name</label>
+            <input type="text" id="lname" name="LNAME" autocomplete="family-name" required>
+          </div>
         </div>
         <div>
           <label for="email">Email</label>
           <input type="email" id="email" name="EMAIL" autocomplete="email" required>
         </div>
+        <div aria-hidden="true" style="position:absolute;left:-5000px"><input type="text" name="b_b613afab042df31e5367d00be_d98b1ac404" tabindex="-1" value="" autocomplete="off"></div>
         <fieldset id="jar-checks"></fieldset>
         <button class="btn" type="submit">Join the list</button>
         <p id="msg" role="status" hidden></p>
@@ -433,11 +442,11 @@ var SEASONS = {
     announce:"Christmas preorders open soon &middot; <b>Join the list for first access</b>",
     formHead:"Get first access to next Christmas",
     scents:[
-      {id:"cranberry", name:"Cranberry Orange", lines:["Cranberry","Orange"], tint:"#EBD3D3", dot:"#A32835",
+      {id:"cranberry", mc:"group[23951][1]", name:"Cranberry Orange", lines:["Cranberry","Orange"], tint:"#EBD3D3", dot:"#A32835",
        desc:"Bright, tart and festive. Sweet orange slices and ruby cranberries over warm cinnamon and clove.",
        notes:["Orange zest","Cranberry","Cinnamon, clove"],
        items:["Orange slices","Cranberries","Cinnamon sticks","Whole cloves"]},
-      {id:"cider", name:"Spiced Cider", lines:["Spiced","Cider"], tint:"#F1E3C2", dot:"#C99A5B",
+      {id:"cider", mc:"group[23951][2]", name:"Spiced Cider", lines:["Spiced","Cider"], tint:"#F1E3C2", dot:"#C99A5B",
        desc:"Like a warm mug by the fire. Apple slices and orange with cinnamon, clove and star anise.",
        notes:["Apple","Orange","Cinnamon, clove"],
        items:["Apple slices","Orange slices","Cinnamon sticks","Cloves","Star anise"]}
@@ -446,11 +455,11 @@ var SEASONS = {
     announce:"Fall preorders open soon &middot; <b>Join the list for first access</b>",
     formHead:"Get first access to our fall jars",
     scents:[
-      {id:"pumpkin", name:"Pumpkin Spice", lines:["Pumpkin","Spice"], tint:"#F2DEC4", dot:"#C46A2B",
+      {id:"pumpkin", mc:"group[23952][4]", name:"Pumpkin Spice", lines:["Pumpkin","Spice"], tint:"#F2DEC4", dot:"#C46A2B",
        desc:"Warm and cozy, like the first cool evening. Orange peel and ginger over cinnamon, clove and nutmeg.",
        notes:["Orange peel","Ginger","Cinnamon, nutmeg"],
        items:["Orange peel","Cinnamon sticks","Whole cloves","Dried ginger","Nutmeg"]},
-      {id:"pear", name:"Orchard Pear", lines:["Orchard","Pear"], tint:"#E5E6C9", dot:"#A3A55B",
+      {id:"pear", mc:"group[23952][8]", name:"Orchard Pear", lines:["Orchard","Pear"], tint:"#E5E6C9", dot:"#A3A55B",
        desc:"Soft and sweet. Pear slices and vanilla bean with a little cinnamon and orange peel.",
        notes:["Orange peel","Pear","Vanilla, cinnamon"],
        items:["Pear slices","Vanilla bean","Cinnamon sticks","Orange peel"]}
@@ -459,11 +468,11 @@ var SEASONS = {
     announce:"Spring preorders open soon &middot; <b>Join the list for first access</b>",
     formHead:"Get first access to our spring jars",
     scents:[
-      {id:"lavender", name:"Lemon Lavender", lines:["Lemon","Lavender"], tint:"#E6E0EE", dot:"#8A79A8",
+      {id:"lavender", mc:"group[23953][16]", name:"Lemon Lavender", lines:["Lemon","Lavender"], tint:"#E6E0EE", dot:"#8A79A8",
        desc:"Clean and calming. Lemon slices and lavender buds with a sprig of rosemary.",
        notes:["Lemon","Lavender","Rosemary"],
        items:["Lemon slices","Lavender buds","Rosemary"]},
-      {id:"rose", name:"Rose Citrus", lines:["Rose","Citrus"], tint:"#F4DDE0", dot:"#C9707E",
+      {id:"rose", mc:"group[23953][32]", name:"Rose Citrus", lines:["Rose","Citrus"], tint:"#F4DDE0", dot:"#C9707E",
        desc:"Fresh and floral. Rose petals and citrus peel with a touch of vanilla.",
        notes:["Citrus peel","Rose","Vanilla"],
        items:["Rose petals","Orange or grapefruit peel","Vanilla bean"]}
@@ -472,11 +481,11 @@ var SEASONS = {
     announce:"Summer preorders open soon &middot; <b>Join the list for first access</b>",
     formHead:"Get first access to our summer jars",
     scents:[
-      {id:"peach", name:"Peach Ginger", lines:["Peach","Ginger"], tint:"#F7DFC3", dot:"#E39A5B",
+      {id:"peach", mc:"group[23954][64]", name:"Peach Ginger", lines:["Peach","Ginger"], tint:"#F7DFC3", dot:"#E39A5B",
        desc:"Juicy and bright. Dried peach and ginger with a handful of mint.",
        notes:["Mint","Peach","Ginger"],
        items:["Dried peach","Dried ginger","Mint"]},
-      {id:"berry", name:"Berry Mint", lines:["Berry","Mint"], tint:"#F0D5DA", dot:"#B04A5E",
+      {id:"berry", mc:"group[23954][128]", name:"Berry Mint", lines:["Berry","Mint"], tint:"#F0D5DA", dot:"#B04A5E",
        desc:"Sweet and cool. Dried berries with mint and a slice of lemon.",
        notes:["Mint","Berries","Lemon"],
        items:["Dried berries","Mint","Lemon slices"]}
@@ -516,7 +525,7 @@ document.getElementById("hero-c2").innerHTML = label(SCENTS[1],1);
     return '<div'+(now?' class="now"':'')+'><span class="eyebrow">'+(now?"Now":z.name)+'</span><h3>'+z.name+'</h3><p>'+z.scents.map(function(x){return x.name;}).join(" and ")+'.</p></div>';
   }).join("");
   $("jar-checks").innerHTML='<legend>Which jars interest you?</legend>'+SCENTS.map(function(x){
-    return '<label class="chk" for="sc-'+x.id+'"><input type="checkbox" id="sc-'+x.id+'" value="'+x.name+'"> '+x.name+'</label>';
+    return '<label class="chk" for="sc-'+x.id+'"><input type="checkbox" id="sc-'+x.id+'" name="'+x.mc+'" value="1"> '+x.name+'</label>';
   }).join("");
 })();
 
@@ -545,27 +554,27 @@ function show(i){
 }
 show(0);
 
-// MAILCHIMP: paste your form's action URL (from Mailchimp's embedded form code) between the quotes.
-// Until it is set, the form only shows a preview message and nothing is saved.
-var MAILCHIMP_ACTION = "";
+// Mailchimp signup. Form fields post straight to the Mailchimp audience (opens Mailchimp's confirmation page in a new tab).
+var MAILCHIMP_ACTION = "https://littlesimmerco.us5.list-manage.com/subscribe/post?u=b613afab042df31e5367d00be&id=d98b1ac404&f_id=00c8e5e1f0";
 
 var form=document.getElementById("signup-form"), msg=document.getElementById("msg");
 form.addEventListener("submit",function(e){
-  var email=document.getElementById("email");
+  var email=document.getElementById("email"), fn=document.getElementById("fname"), ln=document.getElementById("lname");
   msg.hidden=false;
+  if(!fn.value.trim()||!ln.value.trim()){
+    e.preventDefault();
+    msg.textContent="Please enter your first and last name.";
+    (fn.value.trim()?ln:fn).focus();
+    return;
+  }
   if(!/^\S+@\S+\.\S+$/.test(email.value)){
     e.preventDefault();
     msg.textContent="Please enter a valid email address, like name@example.com.";
     email.focus();
     return;
   }
-  if(!MAILCHIMP_ACTION){
-    e.preventDefault();
-    msg.textContent="Thanks! This is a preview, so your signup wasn't saved yet.";
-    return;
-  }
   form.action=MAILCHIMP_ACTION;
-  msg.textContent="Thanks! You're on the list. We'll email you before preorders open.";
+  msg.textContent="Thanks! Check your email to confirm your spot on the list.";
 });
 </script>
 
