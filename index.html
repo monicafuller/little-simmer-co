@@ -253,7 +253,7 @@ form{outline:1px solid var(--brass);outline-offset:-10px}
 </head>
 <body>
 
-<div class="announce">Christmas preorders open soon &middot; <b>Join the list for first access</b></div>
+<div class="announce" id="announce">Christmas preorders open soon &middot; <b>Join the list for first access</b></div>
 
 <header>
   <div class="wrap bar">
@@ -272,8 +272,8 @@ form{outline:1px solid var(--brass);outline-offset:-10px}
   <div class="hero">
     <div class="wrap">
       <div class="copy">
-        <span class="eyebrow">Christmas collection</span>
-        <h1>Make your home smell like <em>Christmas.</em></h1>
+        <span class="eyebrow" id="hero-eyebrow">Christmas collection</span>
+        <h1 id="hero-h1">Make your home smell like <em>Christmas.</em></h1>
         <p class="lede">Dried fruit and whole spices, layered by hand in a 16 oz mason jar. Pour the jar into a pot of water, simmer it on the stove, and the scent fills every room.</p>
         <div class="ctas">
           <a class="btn" href="#jars">Shop the jars</a>
@@ -287,7 +287,7 @@ form{outline:1px solid var(--brass);outline-offset:-10px}
     </div>
     </div>
   </div>
-  <div class="marquee" aria-hidden="true"><div class="mtrack"><span>Cranberry Orange</span><span>Spiced Cider</span><span>Small batch</span><span>Hand-layered</span><span>Made for the stove</span><span>Christmas collection</span><span>Cranberry Orange</span><span>Spiced Cider</span><span>Small batch</span><span>Hand-layered</span><span>Made for the stove</span><span>Christmas collection</span></div></div>
+  <div class="marquee" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
   <div class="trust">
     <div class="wrap">
       <div><b>Hand-layered</b><span>Every jar made by hand</span></div>
@@ -301,7 +301,7 @@ form{outline:1px solid var(--brass);outline-offset:-10px}
     <div class="wrap">
       <div class="head">
         <span class="eyebrow">The collection</span>
-        <h2>Two Christmas scents</h2>
+        <h2 id="jars-h2">Two Christmas scents</h2>
       </div>
       <div class="tabs" role="tablist" aria-label="Choose a scent" id="tabs"></div>
       <div class="product" id="product"></div>
@@ -331,7 +331,7 @@ form{outline:1px solid var(--brass);outline-offset:-10px}
         <div class="head" style="margin-bottom:0">
           <span class="eyebrow">Gifting</span>
           <h2>A gift they'll actually use</h2>
-          <p class="lede">Each jar is packaged to give, with simmer instructions included. Christmas is first. Fall, spring and summer scents follow.</p>
+          <p class="lede">Each jar is packaged to give, with simmer instructions included. New seasonal scents arrive through the year.</p>
         </div>
         <div class="occ">
           <div>Teacher gifts <span>Christmas, year-end</span></div>
@@ -342,11 +342,7 @@ form{outline:1px solid var(--brass);outline-offset:-10px}
           <div>Birthdays <span>Year round</span></div>
         </div>
       </div>
-      <div class="seasons">
-        <div class="now"><span class="eyebrow">Now</span><h3>Christmas</h3><p>Cranberry orange and spiced cider.</p></div>
-        <div><span class="eyebrow">Fall</span><h3>Orchard</h3><p>Apples, cinnamon and warm spice.</p></div>
-        <div><span class="eyebrow">Spring</span><h3>Garden</h3><p>Lemon, lavender and rose.</p></div>
-        <div><span class="eyebrow">Summer</span><h3>Citrus</h3><p>Peach, ginger and mint.</p></div>
+      <div class="seasons" id="seasons"></div>
       </div>
     </div>
   </section>
@@ -382,7 +378,7 @@ form{outline:1px solid var(--brass);outline-offset:-10px}
     <div class="wrap signup">
       <div>
         <span class="eyebrow">Preorder list</span>
-        <h2 style="margin:14px 0 16px">Get first access to next Christmas</h2>
+        <h2 id="pre-h2" style="margin:14px 0 16px">Get first access to next Christmas</h2>
         <p class="lede">Tell us which jars you want and we'll email you as soon as preorders open.</p>
         <ul class="perks">
           <li>First pick before preorders open to everyone</li>
@@ -399,11 +395,7 @@ form{outline:1px solid var(--brass);outline-offset:-10px}
           <label for="email">Email</label>
           <input type="email" id="email" name="EMAIL" autocomplete="email" required>
         </div>
-        <fieldset>
-          <legend>Which jars interest you?</legend>
-          <label class="chk" for="sc-cranberry"><input type="checkbox" id="sc-cranberry" value="Cranberry Orange"> Cranberry Orange</label>
-          <label class="chk" for="sc-cider"><input type="checkbox" id="sc-cider" value="Spiced Cider"> Spiced Cider</label>
-        </fieldset>
+        <fieldset id="jar-checks"></fieldset>
         <button class="btn" type="submit">Join the list</button>
         <p id="msg" role="status" hidden></p>
       </form>
@@ -433,18 +425,67 @@ form{outline:1px solid var(--brass);outline-offset:-10px}
 </footer>
 
 <script>
-var SCENTS = [
-  {id:"cranberry", name:"Cranberry Orange", lines:["Cranberry","Orange"], tint:"#EBD3D3", dot:"#A32835",
-   desc:"Bright, tart and festive. Sweet orange slices and ruby cranberries over warm cinnamon and clove.",
-   notes:["Orange zest","Cranberry","Cinnamon, clove"],
-   items:["Orange slices","Cranberries","Cinnamon sticks","Whole cloves"],
-   mix:{cranberry:22, orange:9, cinnamon:5, clove:12}},
-  {id:"cider", name:"Spiced Cider", lines:["Spiced","Cider"], tint:"#F1E3C2", dot:"#C99A5B",
-   desc:"Like a warm mug by the fire. Apple slices and orange with cinnamon, clove and star anise.",
-   notes:["Apple","Orange","Cinnamon, clove"],
-   items:["Apple slices","Orange slices","Cinnamon sticks","Cloves","Star anise"],
-   mix:{apple:12, orange:5, cinnamon:6, clove:12, anise:4}}
-];
+// SEASONS: each season has two scents. Change CURRENT_SEASON to switch the whole site
+// ("christmas", "fall", "spring" or "summer"). Add ?season=fall to the address to preview one.
+var SEASON_ORDER = ["christmas","fall","spring","summer"];
+var SEASONS = {
+  christmas: {name:"Christmas", word:"Christmas",
+    announce:"Christmas preorders open soon &middot; <b>Join the list for first access</b>",
+    formHead:"Get first access to next Christmas",
+    scents:[
+      {id:"cranberry", name:"Cranberry Orange", lines:["Cranberry","Orange"], tint:"#EBD3D3", dot:"#A32835",
+       desc:"Bright, tart and festive. Sweet orange slices and ruby cranberries over warm cinnamon and clove.",
+       notes:["Orange zest","Cranberry","Cinnamon, clove"],
+       items:["Orange slices","Cranberries","Cinnamon sticks","Whole cloves"]},
+      {id:"cider", name:"Spiced Cider", lines:["Spiced","Cider"], tint:"#F1E3C2", dot:"#C99A5B",
+       desc:"Like a warm mug by the fire. Apple slices and orange with cinnamon, clove and star anise.",
+       notes:["Apple","Orange","Cinnamon, clove"],
+       items:["Apple slices","Orange slices","Cinnamon sticks","Cloves","Star anise"]}
+    ]},
+  fall: {name:"Fall", word:"fall",
+    announce:"Fall preorders open soon &middot; <b>Join the list for first access</b>",
+    formHead:"Get first access to our fall jars",
+    scents:[
+      {id:"pumpkin", name:"Pumpkin Spice", lines:["Pumpkin","Spice"], tint:"#F2DEC4", dot:"#C46A2B",
+       desc:"Warm and cozy, like the first cool evening. Orange peel and ginger over cinnamon, clove and nutmeg.",
+       notes:["Orange peel","Ginger","Cinnamon, nutmeg"],
+       items:["Orange peel","Cinnamon sticks","Whole cloves","Dried ginger","Nutmeg"]},
+      {id:"pear", name:"Orchard Pear", lines:["Orchard","Pear"], tint:"#E5E6C9", dot:"#A3A55B",
+       desc:"Soft and sweet. Pear slices and vanilla bean with a little cinnamon and orange peel.",
+       notes:["Orange peel","Pear","Vanilla, cinnamon"],
+       items:["Pear slices","Vanilla bean","Cinnamon sticks","Orange peel"]}
+    ]},
+  spring: {name:"Spring", word:"spring",
+    announce:"Spring preorders open soon &middot; <b>Join the list for first access</b>",
+    formHead:"Get first access to our spring jars",
+    scents:[
+      {id:"lavender", name:"Lemon Lavender", lines:["Lemon","Lavender"], tint:"#E6E0EE", dot:"#8A79A8",
+       desc:"Clean and calming. Lemon slices and lavender buds with a sprig of rosemary.",
+       notes:["Lemon","Lavender","Rosemary"],
+       items:["Lemon slices","Lavender buds","Rosemary"]},
+      {id:"rose", name:"Rose Citrus", lines:["Rose","Citrus"], tint:"#F4DDE0", dot:"#C9707E",
+       desc:"Fresh and floral. Rose petals and citrus peel with a touch of vanilla.",
+       notes:["Citrus peel","Rose","Vanilla"],
+       items:["Rose petals","Orange or grapefruit peel","Vanilla bean"]}
+    ]},
+  summer: {name:"Summer", word:"summer",
+    announce:"Summer preorders open soon &middot; <b>Join the list for first access</b>",
+    formHead:"Get first access to our summer jars",
+    scents:[
+      {id:"peach", name:"Peach Ginger", lines:["Peach","Ginger"], tint:"#F7DFC3", dot:"#E39A5B",
+       desc:"Juicy and bright. Dried peach and ginger with a handful of mint.",
+       notes:["Mint","Peach","Ginger"],
+       items:["Dried peach","Dried ginger","Mint"]},
+      {id:"berry", name:"Berry Mint", lines:["Berry","Mint"], tint:"#F0D5DA", dot:"#B04A5E",
+       desc:"Sweet and cool. Dried berries with mint and a slice of lemon.",
+       notes:["Mint","Berries","Lemon"],
+       items:["Dried berries","Mint","Lemon slices"]}
+    ]}
+};
+var CURRENT_SEASON = "christmas";
+var qm = location.search.match(/season=(\w+)/);
+if(qm && SEASONS[qm[1]]) CURRENT_SEASON = qm[1];
+var SEASON = SEASONS[CURRENT_SEASON], SCENTS = SEASON.scents;
 
 function pad(n){return "No. 0"+n;}
 function label(s,i){
@@ -457,6 +498,27 @@ function label(s,i){
 }
 document.getElementById("hero-c1").innerHTML = label(SCENTS[0],0);
 document.getElementById("hero-c2").innerHTML = label(SCENTS[1],1);
+
+// season content
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  $("announce").innerHTML=SEASON.announce;
+  $("hero-eyebrow").textContent=SEASON.name+" collection";
+  $("hero-h1").innerHTML="Make your home smell like <em>"+SEASON.word+".</em>";
+  $("jars-h2").textContent="Two "+SEASON.name+" scents";
+  $("pre-h2").textContent=SEASON.formHead;
+  document.title="Little Simmer Co. | Small-batch simmer pot mixes";
+  var words=SCENTS.map(function(x){return x.name;}).concat(["Small batch","Hand-layered","Made for the stove",SEASON.name+" collection"]);
+  var one=words.map(function(w){return "<span>"+w+"</span>";}).join("");
+  $("mtrack").innerHTML=one+one;
+  $("seasons").innerHTML=SEASON_ORDER.map(function(k){
+    var z=SEASONS[k], now=(k===CURRENT_SEASON);
+    return '<div'+(now?' class="now"':'')+'><span class="eyebrow">'+(now?"Now":z.name)+'</span><h3>'+z.name+'</h3><p>'+z.scents.map(function(x){return x.name;}).join(" and ")+'.</p></div>';
+  }).join("");
+  $("jar-checks").innerHTML='<legend>Which jars interest you?</legend>'+SCENTS.map(function(x){
+    return '<label class="chk" for="sc-'+x.id+'"><input type="checkbox" id="sc-'+x.id+'" value="'+x.name+'"> '+x.name+'</label>';
+  }).join("");
+})();
 
 // product tabs
 var tabs=document.getElementById("tabs"), product=document.getElementById("product"), current=0;
@@ -472,7 +534,7 @@ function show(i){
   Array.prototype.forEach.call(tabs.children,function(b,j){b.setAttribute("aria-selected",j===i?"true":"false");});
   product.setAttribute("aria-labelledby","tab-"+s.id);
   product.innerHTML='<div class="stage" data-n="0'+(i+1)+'" style="background:'+s.tint+'">'+label(s,i)+'</div>'+
-  '<div class="detail"><span class="eyebrow">Christmas &middot; 16 oz jar</span><h3 style="font-size:clamp(1.8rem,3vw,2.4rem)">'+s.name+'</h3>'+
+  '<div class="detail"><span class="eyebrow">'+SEASON.name+' &middot; 16 oz jar</span><h3 style="font-size:clamp(1.8rem,3vw,2.4rem)">'+s.name+'</h3>'+
   '<p class="d">'+s.desc+'</p>'+
   '<div class="notes"><div><small>Top</small><span>'+s.notes[0]+'</span></div><div><small>Heart</small><span>'+s.notes[1]+'</span></div><div><small>Base</small><span>'+s.notes[2]+'</span></div></div>'+
   '<div><small style="display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:8px">Ingredients</small><div class="chips">'+s.items.map(function(t){return '<span>'+t+'</span>';}).join("")+'</div></div>'+

@@ -22,7 +22,11 @@ The preorder form is ready for Mailchimp but not connected yet.
 
 ## Changing seasons
 
-Each season, update the hero headline, announcement bar, scents (the `SCENTS` list in `index.html`) and the "Now" box in the seasons strip. The name, layout and address stay the same.
+All four seasons (Christmas, Fall, Spring, Summer) are already set up in `index.html`, two scents each, in the `SEASONS` list near the bottom.
+
+- To switch the whole site (headline, announcement bar, scents, form options, seasons strip), change `CURRENT_SEASON` to `"christmas"`, `"fall"`, `"spring"` or `"summer"`.
+- To preview a season without switching, add `?season=fall` (or `spring`, `summer`) to the end of the address. Anyone who knows that trick can also see it, so don't put unannounced scents here if that matters.
+- To edit a scent's ingredients, description or scent notes, change its entry in `SEASONS`.
 
 ## Custom domain
 
