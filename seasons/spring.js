@@ -14,14 +14,14 @@ window.SEASON = {
   signupHeading: "Spring preorders open soon",
   orderAnswer: "Spring preorders open soon. Join the list below and you will hear before they open to everyone, with pickup and shipping details.",
   colors: {
-    accent: "#5C7354",
-    accentDeep: "#465A40",
-    accentSoft: "#C8D9C0",
+    accent: "#9A88B0",
+    accentDeep: "#7A6A90",
+    accentSoft: "#E2DAEB",
     secondary: "#D48498",
-    tertiary: "#C9B84A",
-    wash: "#F0F5EA",
-    preorder: "#2F382E",
-    perk: "#A8C49A"
+    tertiary: "#B86B82",
+    wash: "#F8F4F0",
+    preorder: "#352D38",
+    perk: "#D4A8B8"
   },
   scents: [
     {
