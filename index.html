@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Simmer Co. | Small-batch simmer pot mixes</title>
+<meta name="description" content="Hand-layered simmer pot mixes in 16 oz mason jars. Pour into a pot of water, simmer on the stove, and let the scent fill your home. Join the Christmas preorder list.">
+<meta property="og:title" content="Little Simmer Co.">
+<meta property="og:description" content="Small-batch simmer pot mixes, hand-layered in 16 oz mason jars.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gloock&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: dark evergreen hero and preorder bands frame light, ruled boutique sections; one detailed jar is the star. */
+:root{
+  --snow:#F5F6F1;
+  --pine:#10261F;
+  --berry:#8E1F2D;
+  --brass:#B8975A;
+  --sage:#DCE4DB;
+  --muted:#55685F;
+  --line:#CDD6CD;
+  --display:"Gloock","Iowan Old Style",Georgia,serif;
+  --body:"Figtree","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--snow);color:var(--pine);font-family:var(--body);font-size:1.0625rem;line-height:1.65}
+svg{max-width:100%}
+a{color:inherit}
+p{margin:0}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;letter-spacing:-.005em}
+h1{font-size:clamp(2.7rem,6vw,4.9rem);line-height:1.02}
+h2{font-size:clamp(2rem,3.6vw,2.8rem);line-height:1.08}
+h3{font-size:1.35rem;line-height:1.2}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--berry)}
+.lede{max-width:35rem;color:var(--muted);font-size:1.12rem}
+section[id],main[id]{scroll-margin-top:72px}
+
+/* announcement + header */
+.announce{background:var(--pine);color:#E9E3D2;font-size:.85rem;text-align:center;padding:9px 16px;letter-spacing:.03em}
+.announce b{color:var(--brass);font-weight:600}
+header{position:sticky;top:0;z-index:10;background:rgba(245,246,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:14px 24px}
+.brand{font-family:var(--display);font-size:1.55rem;text-decoration:none;text-align:center;line-height:1}
+.brand small{display:block;font-family:var(--body);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+nav{display:flex;gap:6px 26px}
+nav a{text-decoration:none;font-size:.92rem;font-weight:500;padding:4px 0;border-bottom:1.5px solid transparent}
+nav a:hover{border-color:var(--berry)}
+.bar .right{justify-self:end}
+
+.btn{display:inline-block;background:var(--berry);color:#fff;border:0;border-radius:3px;padding:14px 28px;font:600 .92rem var(--body);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:#6F1722}
+.btn.sm{padding:10px 18px;font-size:.8rem}
+.btn.line{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn.line:hover{background:rgba(255,255,255,.12)}
+
+/* hero */
+.hero{background:var(--pine);color:#F1EEE2;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:6%;top:50%;width:620px;height:620px;transform:translateY(-50%);background:radial-gradient(circle,rgba(184,151,90,.28) 0,rgba(184,151,90,0) 66%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:72px}
+.hero .copy{display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.hero .eyebrow{color:var(--brass)}
+.hero h1 em{font-style:normal;color:#E7C98E}
+.hero .lede{color:#B9C7BF}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+
+
+.trust{background:var(--pine);border-top:1px solid rgba(255,255,255,.12);color:#F1EEE2}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.trust div{padding:22px 20px;border-right:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:2px}
+.trust div:first-child{padding-left:0}
+.trust div:last-child{border-right:0}
+.trust b{font-weight:600;font-size:.95rem}
+.trust span{font-size:.85rem;color:#9FB1A8}
+
+section{padding:88px 0}
+.head{display:flex;flex-direction:column;gap:14px;margin-bottom:44px}
+
+/* shop */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);overflow-x:auto;margin-bottom:36px}
+.tabs button{flex:0 0 auto;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:14px 22px;font:500 1rem var(--body);color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:10px}
+.tabs button[aria-selected=true]{color:var(--pine);border-color:var(--berry);font-weight:600}
+.tabs i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.product{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;min-width:0}
+.stage{border-radius:6px;padding:56px 24px;display:flex;justify-content:center;transition:background .3s}
+
+.detail{display:flex;flex-direction:column;gap:20px;align-items:flex-start;min-width:0}
+.detail p.d{color:var(--muted);max-width:30rem}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:0;width:100%;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.notes div{padding:14px 16px;border-right:1px solid var(--line)}
+.notes div:first-child{padding-left:0}
+.notes div:last-child{border-right:0}
+.notes small{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.notes span{font-family:var(--display);font-size:1.05rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:#fff}
+.buy{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.price{font-family:var(--display);font-size:1.7rem}
+.price small{font-family:var(--body);font-size:.85rem;color:var(--muted)}
+
+
+/* label cards (replace illustration) */
+.cardwrap{display:flex;justify-content:center;position:relative}
+.label{container-type:inline-size;width:100%;max-width:340px;aspect-ratio:4/5.3;background:#FAF8F1;padding:10px;color:var(--pine);box-shadow:0 30px 50px rgba(0,0,0,.28)}
+.label .li{height:100%;border:1px solid var(--brass);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:8cqw 6cqw}
+.label .top{width:100%;display:flex;justify-content:space-between;font-size:3.4cqw;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--berry)}
+.label .mid{display:flex;flex-direction:column;align-items:center;gap:4cqw}
+.label h4{font-family:var(--display);font-weight:400;font-size:11.5cqw;line-height:1.02;margin:0;text-wrap:balance}
+.label .rule{display:block;width:14cqw;height:1.5px;background:var(--brass)}
+.label .kind{font-size:3.4cqw;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
+.label ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.2cqw;font-size:4cqw;color:var(--muted)}
+.label .bot{display:flex;flex-direction:column;gap:1.6cqw;font-size:3cqw;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.label .bot span+span{font-weight:400;letter-spacing:.06em;text-transform:none;font-size:3.3cqw;color:var(--muted)}
+.stage .label{box-shadow:0 18px 30px rgba(16,38,31,.2)}
+
+/* how */
+.how{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:1.5px solid var(--pine)}
+.steps li::before{content:"0" counter(s);font-family:var(--display);font-size:2.6rem;color:var(--brass);line-height:1}
+.steps p{color:var(--muted)}
+.safety{margin-top:24px;padding:16px 20px;border-left:3px solid var(--berry);background:var(--snow);font-size:.95rem}
+
+/* gifting */
+.gift{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.occ{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.occ div{padding:16px 0;border-bottom:1px solid var(--line);font-weight:500;display:flex;justify-content:space-between;gap:12px}
+.occ div:nth-child(odd){padding-right:20px}
+.occ div:nth-child(even){padding-left:20px;border-left:1px solid var(--line)}
+.occ span{color:var(--muted);font-weight:400;font-size:.9rem}
+.seasons{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.seasons div{padding:22px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line)}
+.seasons div:last-child{border-right:0}
+.seasons .now{background:var(--pine);color:#F1EEE2}
+.seasons .now p{color:#B9C7BF}
+.seasons .now .eyebrow{color:var(--brass)}
+.seasons h3{font-size:1.2rem}
+.seasons p{color:var(--muted);font-size:.92rem}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+details:first-child{padding-top:0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--berry)}
+details[open] summary::after{content:"\2212"}
+details p{margin-top:10px;color:var(--muted);max-width:40rem}
+
+/* preorder */
+.pre{background:var(--pine);color:#F1EEE2}
+.pre .eyebrow{color:var(--brass)}
+.pre .lede{color:#B9C7BF}
+.signup{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.perks{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:10px;color:#D5DDD6;font-size:.95rem}
+.perks li{padding-left:22px;position:relative}
+.perks li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:1.5px;background:var(--brass)}
+form{display:flex;flex-direction:column;gap:18px;background:var(--snow);color:var(--pine);border-radius:6px;padding:32px}
+label,legend{font-weight:600;font-size:.9rem}
+input[type=text],input[type=email]{width:100%;margin-top:6px;padding:13px 14px;border:1.5px solid var(--line);border-radius:3px;font:inherit;background:#fff;color:var(--pine)}
+input[type=text]:focus,input[type=email]:focus{border-color:var(--pine);outline:none;box-shadow:0 0 0 3px rgba(184,151,90,.4)}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+fieldset legend{padding:0;margin-bottom:8px}
+.chk{display:flex;align-items:center;gap:10px;font-weight:400;cursor:pointer;font-size:1rem}
+.chk input{width:18px;height:18px;accent-color:var(--berry)}
+form .btn{width:100%;padding:16px}
+#msg{padding:14px 16px;background:var(--sage);font-size:.92rem;border-radius:3px}
+#msg[hidden]{display:none}
+
+footer{background:#0B1B16;color:#9FB1A8;padding:56px 0 36px;font-size:.92rem}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.12)}
+footer .brand{text-align:left;color:#F1EEE2;display:block}
+footer h4{margin:0 0 12px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#F1EEE2}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+.fine{padding-top:22px;font-size:.8rem}
+
+@media (max-width:900px){
+  .hero .wrap,.product,.gift,.faq,.signup{grid-template-columns:1fr;gap:36px}
+  .hero .cardwrap{order:-1}
+  .steps{grid-template-columns:1fr;gap:24px}
+  .hero .wrap{padding-top:44px;padding-bottom:48px}
+  .trust .wrap{grid-template-columns:1fr 1fr}
+  .trust div:nth-child(2){border-right:0}
+  .trust div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.12)}
+  .trust div:nth-child(3){padding-left:0}
+  .seasons{grid-template-columns:1fr 1fr}
+  .seasons div:nth-child(2){border-right:0}
+  .seasons div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  section{padding:60px 0}
+  nav{display:none}
+  .bar{grid-template-columns:1fr auto}
+  .bar .brand{text-align:left}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .fgrid>div:first-child{grid-column:1/-1}
+}
+@media (max-width:480px){
+  .occ,fieldset,.seasons{grid-template-columns:1fr}
+  .occ div:nth-child(even){border-left:0;padding-left:0}
+  .seasons div{border-right:0;border-bottom:1px solid var(--line)}
+  .seasons div:last-child{border-bottom:0}
+  .notes{grid-template-columns:1fr}
+  .notes div{border-right:0;padding-left:0;border-bottom:1px solid var(--line)}
+  .notes div:last-child{border-bottom:0}
+  form{padding:22px}
+  .bar .right .btn{padding:10px 14px;font-size:.72rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+
+/* flair */
+.eyebrow::before{content:"";display:inline-block;width:13px;height:13px;margin-right:10px;vertical-align:-1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23B8975A' d='M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.btn::after{content:"\2192";display:inline-block;margin-left:12px;transition:transform .2s}
+.btn:hover::after{transform:translateX(5px)}
+.bar .btn::after{display:none}
+.hero .copy>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .copy>*:nth-child(2){animation-delay:.08s}.hero .copy>*:nth-child(3){animation-delay:.16s}.hero .copy>*:nth-child(4){animation-delay:.24s}
+@keyframes rise{from{transform:translateY(16px)}}
+.fan{position:relative;width:min(100%,330px)}
+.fan .c1{position:relative;z-index:2;transform:rotate(-2deg);animation:bob 7s ease-in-out infinite}
+.fan .c2{position:absolute;inset:0;z-index:1;transform:translate(17%,-3%) rotate(7deg);filter:brightness(.86)}
+@keyframes bob{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-9px)}}
+.cardwrap{padding:12px 56px 12px 8px}
+.badge{position:absolute;z-index:3;left:-6px;bottom:-14px;width:118px;height:118px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.badge .ring{transform-origin:60px 60px;animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sp{position:absolute;width:var(--s,18px);height:var(--s,18px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23B8975A' d='M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z'/%3E%3C/svg%3E") center/contain no-repeat;animation:tw 3.6s ease-in-out infinite;animation-delay:var(--d,0s);pointer-events:none}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.marquee{background:var(--brass);color:var(--pine);overflow:hidden;border-top:1px solid rgba(16,38,31,.25);border-bottom:1px solid rgba(16,38,31,.25)}
+.mtrack{display:flex;width:max-content;animation:slide 38s linear infinite}
+.mtrack span{font-family:var(--display);font-size:1.35rem;padding:14px 0;white-space:nowrap;display:inline-flex;align-items:center}
+.mtrack span::after{content:"";width:12px;height:12px;margin:0 28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2310261F' d='M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z'/%3E%3C/svg%3E") center/contain no-repeat}
+@keyframes slide{to{transform:translateX(-50%)}}
+.stage{border-radius:240px 240px 6px 6px;position:relative;overflow:hidden;padding:88px 24px 52px}
+.stage::before{content:attr(data-n);position:absolute;right:-6px;bottom:-34px;font-family:var(--display);font-size:15rem;line-height:1;color:rgba(16,38,31,.07);pointer-events:none}
+.stage .label{position:relative}
+.steps li::before{font-size:4.2rem;color:transparent;-webkit-text-stroke:1.3px var(--brass)}
+.pre{background-image:radial-gradient(rgba(184,151,90,.2) 1px,transparent 1.5px);background-size:24px 24px}
+form{outline:1px solid var(--brass);outline-offset:-10px}
+.seasons div{transition:background .25s,color .25s}
+.seasons div:not(.now):hover{background:var(--sage)}
+.ghost{font-family:var(--display);font-size:clamp(2.6rem,11.5vw,9.5rem);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(184,151,90,.4);white-space:nowrap;overflow:hidden;padding:30px 0 6px;letter-spacing:-.01em}
+@media (max-width:900px){.cardwrap{padding:12px 44px 24px 8px}.badge{width:96px;height:96px;left:0}.stage::before{font-size:10rem}}
+@media (prefers-reduced-motion:reduce){.hero .copy>*,.fan .c1,.badge .ring,.sp,.mtrack{animation:none}.fan .c1{transform:rotate(-2deg)}.sp{opacity:.8}}
+</style>
+</head>
+<body>
+
+<div class="announce">Christmas preorders open soon &middot; <b>Join the list for first access</b></div>
+
+<header>
+  <div class="wrap bar">
+    <nav aria-label="Main">
+      <a href="#jars">The jars</a>
+      <a href="#how">How it works</a>
+      <a href="#gifting">Gifting</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="brand" href="#top">Little Simmer Co.<small>Small-batch simmer pots</small></a>
+    <div class="right"><a class="btn sm" href="#preorder">Preorder list</a></div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="copy">
+        <span class="eyebrow">Christmas collection</span>
+        <h1>Make your home smell like <em>Christmas.</em></h1>
+        <p class="lede">Dried fruit and whole spices, layered by hand in a 16 oz mason jar. Pour the jar into a pot of water, simmer it on the stove, and the scent fills every room.</p>
+        <div class="ctas">
+          <a class="btn" href="#jars">Shop the jars</a>
+          <a class="btn line" href="#how">How it works</a>
+        </div>
+      </div>
+      <div class="cardwrap">
+      <i class="sp" style="--s:20px;--d:.2s;top:2%;left:8%"></i><i class="sp" style="--s:12px;--d:1.4s;top:14%;right:2%"></i><i class="sp" style="--s:16px;--d:2.2s;bottom:4%;right:10%"></i><i class="sp" style="--s:10px;--d:.9s;top:46%;left:-4%"></i><i class="sp" style="--s:14px;--d:3s;top:-2%;right:24%"></i>
+      <div class="fan"><div class="c2" id="hero-c2" aria-hidden="true"></div><div class="c1" id="hero-c1"></div></div>
+      <svg class="badge" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#B8975A"/><circle cx="60" cy="60" r="53" fill="none" stroke="#10261F" stroke-opacity=".35" stroke-width=".8"/><g class="ring"><defs><path id="bp" d="M60 60m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs><text font-family="Figtree,sans-serif" font-size="9.2" font-weight="600" letter-spacing="2.3" fill="#10261F"><textPath href="#bp">SMALL BATCH · HAND LAYERED · SMALL BATCH · HAND LAYERED · </textPath></text></g><path fill="#10261F" d="M60 44C61.4 54 66 58.6 76 60C66 61.4 61.4 66 60 76C58.6 66 54 61.4 44 60C54 58.6 58.6 54 60 44Z"/></svg>
+    </div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="mtrack"><span>Cranberry Orange</span><span>Spiced Cider</span><span>Small batch</span><span>Hand-layered</span><span>Made for the stove</span><span>Christmas collection</span><span>Cranberry Orange</span><span>Spiced Cider</span><span>Small batch</span><span>Hand-layered</span><span>Made for the stove</span><span>Christmas collection</span></div></div>
+  <div class="trust">
+    <div class="wrap">
+      <div><b>Hand-layered</b><span>Every jar made by hand</span></div>
+      <div><b>Real ingredients</b><span>Dried fruit and whole spices</span></div>
+      <div><b>16 oz mason jar</b><span>Reusable glass</span></div>
+      <div><b>Gift ready</b><span>Packaged to give</span></div>
+    </div>
+  </div>
+
+  <section id="jars">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">The collection</span>
+        <h2>Two Christmas scents</h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Choose a scent" id="tabs"></div>
+      <div class="product" id="product"></div>
+    </div>
+  </section>
+
+  <section id="how" class="how">
+    <div class="wrap">
+      <div>
+        <div class="head" style="margin-bottom:36px">
+          <span class="eyebrow">From jar to pot</span>
+          <h2>Simmer it on the stove</h2>
+        </div>
+        <ol class="steps">
+          <li><h3>Pour into a pot</h3><p>Empty the whole jar into a saucepan or small stockpot.</p></li>
+          <li><h3>Add water</h3><p>Fill the pot about two-thirds with water so the ingredients float.</p></li>
+          <li><h3>Simmer on the stove</h3><p>Bring to a gentle simmer, then turn the heat low. Top up the water as it cooks down.</p></li>
+        </ol>
+        <p class="safety"><b>Stay nearby.</b> Never leave a simmering pot unattended, never let it boil dry, and keep it out of reach of kids and pets.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gifting">
+    <div class="wrap">
+      <div class="gift">
+        <div class="head" style="margin-bottom:0">
+          <span class="eyebrow">Gifting</span>
+          <h2>A gift they'll actually use</h2>
+          <p class="lede">Each jar is packaged to give, with simmer instructions included. Christmas is first. Fall, spring and summer scents follow.</p>
+        </div>
+        <div class="occ">
+          <div>Teacher gifts <span>Christmas, year-end</span></div>
+          <div>Hostess gifts <span>Any dinner party</span></div>
+          <div>Neighbors <span>Holiday season</span></div>
+          <div>Coworkers <span>Holiday season</span></div>
+          <div>Mother's Day <span>Coming spring</span></div>
+          <div>Birthdays <span>Year round</span></div>
+        </div>
+      </div>
+      <div class="seasons">
+        <div class="now"><span class="eyebrow">Now</span><h3>Christmas</h3><p>Cranberry orange and spiced cider.</p></div>
+        <div><span class="eyebrow">Fall</span><h3>Orchard</h3><p>Apples, cinnamon and warm spice.</p></div>
+        <div><span class="eyebrow">Spring</span><h3>Garden</h3><p>Lemon, lavender and rose.</p></div>
+        <div><span class="eyebrow">Summer</span><h3>Citrus</h3><p>Peach, ginger and mint.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap faq" style="padding-top:72px">
+      <div class="head" style="margin-bottom:0">
+        <span class="eyebrow">Questions</span>
+        <h2>Good to know</h2>
+      </div>
+      <div>
+        <details open>
+          <summary>What's in each jar?</summary>
+          <p>Dried fruit, whole spices and herbs only. Each scent lists its ingredients so you can check for allergies.</p>
+        </details>
+        <details>
+          <summary>Can I use it more than once?</summary>
+          <p>Yes. When you're done, let the pot cool and keep it covered in the fridge. Simmer it again within a couple of days, adding fresh water.</p>
+        </details>
+        <details>
+          <summary>Is it safe to leave on the stove?</summary>
+          <p>Treat it like any pot of simmering water. Keep the heat low, check the water level often, and stay home while it's on.</p>
+        </details>
+        <details>
+          <summary>When can I order?</summary>
+          <p>Join the list below. You'll hear about preorders before they open to everyone, along with pickup and shipping details.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="preorder" class="pre">
+    <div class="wrap signup">
+      <div>
+        <span class="eyebrow">Preorder list</span>
+        <h2 style="margin:14px 0 16px">Get first access to next Christmas</h2>
+        <p class="lede">Tell us which jars you want and we'll email you as soon as preorders open.</p>
+        <ul class="perks">
+          <li>First pick before preorders open to everyone</li>
+          <li>One email when it's time to order, no spam</li>
+          <li>Early look at fall and spring scents</li>
+        </ul>
+      </div>
+      <form id="signup-form" method="post" target="_blank" novalidate>
+        <div>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="FNAME" autocomplete="name">
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="EMAIL" autocomplete="email" required>
+        </div>
+        <fieldset>
+          <legend>Which jars interest you?</legend>
+          <label class="chk" for="sc-cranberry"><input type="checkbox" id="sc-cranberry" value="Cranberry Orange"> Cranberry Orange</label>
+          <label class="chk" for="sc-cider"><input type="checkbox" id="sc-cider" value="Spiced Cider"> Spiced Cider</label>
+        </fieldset>
+        <button class="btn" type="submit">Join the list</button>
+        <p id="msg" role="status" hidden></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="#top">Little Simmer Co.</a>
+        <p style="margin-top:12px;max-width:22rem">Small-batch simmer pot mixes, made by hand and meant for the stove.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul><li><a href="#jars">The jars</a></li><li><a href="#how">How it works</a></li><li><a href="#gifting">Gifting</a></li><li><a href="#faq">Questions</a></li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul><li>Instagram: @yourhandle</li><li>Email: hello@yourshop.com</li></ul>
+      </div>
+    </div>
+    <div class="ghost" aria-hidden="true">Little Simmer Co.</div>
+    <p class="fine">&copy; 2027 Little Simmer Co.. Not for eating. Never leave a simmering pot unattended.</p>
+  </div>
+</footer>
+
+<script>
+var SCENTS = [
+  {id:"cranberry", name:"Cranberry Orange", lines:["Cranberry","Orange"], tint:"#EBD3D3", dot:"#A32835",
+   desc:"Bright, tart and festive. Sweet orange slices and ruby cranberries over warm cinnamon and clove.",
+   notes:["Orange zest","Cranberry","Cinnamon, clove"],
+   items:["Orange slices","Cranberries","Cinnamon sticks","Whole cloves"],
+   mix:{cranberry:22, orange:9, cinnamon:5, clove:12}},
+  {id:"cider", name:"Spiced Cider", lines:["Spiced","Cider"], tint:"#F1E3C2", dot:"#C99A5B",
+   desc:"Like a warm mug by the fire. Apple slices and orange with cinnamon, clove and star anise.",
+   notes:["Apple","Orange","Cinnamon, clove"],
+   items:["Apple slices","Orange slices","Cinnamon sticks","Cloves","Star anise"],
+   mix:{apple:12, orange:5, cinnamon:6, clove:12, anise:4}}
+];
+
+function pad(n){return "No. 0"+n;}
+function label(s,i){
+  return '<div class="label" role="img" aria-label="'+s.name+' simmer pot mix label"><div class="li">'+
+  '<div class="top"><span>Little Simmer Co.</span><span>'+pad(i+1)+'</span></div>'+
+  '<div class="mid"><h4>'+s.lines[0]+' '+s.lines[1]+'</h4><i class="rule"></i><span class="kind">Simmer pot mix</span></div>'+
+  '<ul>'+s.items.map(function(t){return '<li>'+t+'</li>';}).join("")+'</ul>'+
+  '<div class="bot"><span>16 oz &middot; Small batch</span><span>Pour into a pot of water and simmer on the stove</span></div>'+
+  '</div></div>';
+}
+document.getElementById("hero-c1").innerHTML = label(SCENTS[0],0);
+document.getElementById("hero-c2").innerHTML = label(SCENTS[1],1);
+
+// product tabs
+var tabs=document.getElementById("tabs"), product=document.getElementById("product"), current=0;
+SCENTS.forEach(function(s,i){
+  var b=document.createElement("button");
+  b.type="button"; b.id="tab-"+s.id; b.setAttribute("role","tab");
+  b.innerHTML='<i style="background:'+s.dot+'"></i>'+s.name;
+  b.addEventListener("click",function(){show(i);});
+  tabs.appendChild(b);
+});
+function show(i){
+  current=i; var s=SCENTS[i];
+  Array.prototype.forEach.call(tabs.children,function(b,j){b.setAttribute("aria-selected",j===i?"true":"false");});
+  product.setAttribute("aria-labelledby","tab-"+s.id);
+  product.innerHTML='<div class="stage" data-n="0'+(i+1)+'" style="background:'+s.tint+'">'+label(s,i)+'</div>'+
+  '<div class="detail"><span class="eyebrow">Christmas &middot; 16 oz jar</span><h3 style="font-size:clamp(1.8rem,3vw,2.4rem)">'+s.name+'</h3>'+
+  '<p class="d">'+s.desc+'</p>'+
+  '<div class="notes"><div><small>Top</small><span>'+s.notes[0]+'</span></div><div><small>Heart</small><span>'+s.notes[1]+'</span></div><div><small>Base</small><span>'+s.notes[2]+'</span></div></div>'+
+  '<div><small style="display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:8px">Ingredients</small><div class="chips">'+s.items.map(function(t){return '<span>'+t+'</span>';}).join("")+'</div></div>'+
+  '<div class="buy"><span class="price">$15 <small>per jar</small></span><a class="btn" href="#preorder" id="pick">Preorder this jar</a></div></div>';
+  document.getElementById("pick").addEventListener("click",function(){
+    var box=document.getElementById("sc-"+SCENTS[current].id); if(box)box.checked=true;
+  });
+}
+show(0);
+
+// MAILCHIMP: paste your form's action URL (from Mailchimp's embedded form code) between the quotes.
+// Until it is set, the form only shows a preview message and nothing is saved.
+var MAILCHIMP_ACTION = "";
+
+var form=document.getElementById("signup-form"), msg=document.getElementById("msg");
+form.addEventListener("submit",function(e){
+  var email=document.getElementById("email");
+  msg.hidden=false;
+  if(!/^\S+@\S+\.\S+$/.test(email.value)){
+    e.preventDefault();
+    msg.textContent="Please enter a valid email address, like name@example.com.";
+    email.focus();
+    return;
+  }
+  if(!MAILCHIMP_ACTION){
+    e.preventDefault();
+    msg.textContent="Thanks! This is a preview, so your signup wasn't saved yet.";
+    return;
+  }
+  form.action=MAILCHIMP_ACTION;
+  msg.textContent="Thanks! You're on the list. We'll email you before preorders open.";
+});
+</script>
+
+</body>
+</html>
