@@ -31,10 +31,10 @@ window.SEASON = {
       desc: "Clean and calming. Lemon slices and lavender buds with a sprig of rosemary.",
       notes: ["Lemon", "Lavender", "Rosemary"],
       items: ["Lemon slices", "Lavender buds", "Rosemary"],
-      color: "#6B8F5E",
-      wash: "#EDF6E8",
-      line: "#C9DDBF",
-      chip: "#C0D4B6"
+      color: "#9A88B0",
+      wash: "#FAF6E6",
+      line: "#E6DFC8",
+      chip: "#E8E0F0"
     },
     {
       id: "rose",
