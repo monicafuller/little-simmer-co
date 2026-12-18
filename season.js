@@ -5,6 +5,7 @@ window.SEASON = {
   id: "winter",
   name: "Winter",
   announce: "Winter preorders open soon. Join the list for first access.",
+  metaDescription: "Hand-layered simmer pot mixes in 16 oz mason jars. Winter preorders open soon. Join the list.",
   collectionKicker: "Winter collection",
   heroLead: "Warmth, layered ",
   heroEm: "by hand.",

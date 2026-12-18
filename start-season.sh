@@ -26,5 +26,7 @@ if [ ! -f "$src" ]; then
 fi
 
 cp "$src" "$dest"
+"$root/update-social.sh"
 echo "Started the $season season. The live page now reads season.js."
-echo "Review the site, then commit season.js when you are ready to publish."
+echo "Preview in the browser at /?preview=$season before you publish, if you like."
+echo "Review the site, then commit season.js and og-image.png when you are ready to publish."

@@ -379,8 +379,21 @@ footer a:hover{color:var(--ink)}
   </div>
 </footer>
 
-<script src="season.js"></script>
 <script>
+(function () {
+  var preview = location.search.match(/[?&]preview=(winter|fall|spring|summer)\b/);
+  var src = preview ? "seasons/" + preview[1] + ".js" : "season.js";
+  var tag = document.createElement("script");
+  tag.src = src;
+  tag.onload = initSeasonPage;
+  document.head.appendChild(tag);
+
+  function setMeta(selector, content) {
+    var el = document.querySelector(selector);
+    if (el) el.setAttribute("content", content);
+  }
+
+  function initSeasonPage() {
 document.getElementById("year").textContent = String(new Date().getFullYear());
 
 var SEASON = window.SEASON;
@@ -404,6 +417,13 @@ document.getElementById("scents-heading").textContent = SEASON.scentsHeading;
 document.getElementById("scents-lede").textContent = SEASON.scentsLede;
 document.getElementById("signup-heading").textContent = SEASON.signupHeading;
 document.getElementById("order-answer").textContent = SEASON.orderAnswer;
+
+if (SEASON.metaDescription) {
+  var desc = SEASON.metaDescription;
+  setMeta('meta[name="description"]', desc);
+  setMeta('meta[property="og:description"]', desc);
+  setMeta('meta[name="twitter:description"]', desc);
+}
 
 document.getElementById("swatches").innerHTML = SCENTS.map(function(s){
   return '<div class="swatch" style="background:'+s.color+'"><span>'+s.name+'</span></div>';
@@ -456,6 +476,8 @@ form.addEventListener("submit", function(e){
   form.action = MAILCHIMP_ACTION;
   msg.textContent = "Thanks. Check your email to confirm your spot on the list.";
 });
+  }
+})();
 </script>
 </body>
 </html>

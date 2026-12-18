@@ -27,11 +27,11 @@ The favicon and social preview image are based on the same monogram.
 
 The preorder form posts straight to your Mailchimp audience (the address is `MAILCHIMP_ACTION` near the bottom of `index.html`). It sends first name, last name, email and the jar choices. Mailchimp's hidden spam-protection field is included, so leave it in.
 
-Each scent in the current season file has a Mailchimp field, such as `group[23951][1]`. If you add or rename a scent in Mailchimp, update that field and the scent name in the matching file under `seasons/`, then start the season again.
+Each scent in the current season file has a Mailchimp field, such as `group[23951][1]`. The correct group fields for Winter, Fall, Spring, and Summer are already set in each file under `seasons/`. If you add or rename a scent in Mailchimp, update that field and the scent name in the matching season file, then start the season again.
 
 ## Starting a season
 
-The live page reads one file: `season.js`. That file holds the current season’s announcement, headings, colors, and two scents.
+The live page reads one file: `season.js`. That file holds the current season’s announcement, headings, colors, two scents, and Mailchimp jar choices.
 
 Ready season packs live in `seasons/`:
 
@@ -43,12 +43,34 @@ Ready season packs live in `seasons/`:
 To start a season:
 
 ```sh
-./start-season.sh fall
+./start-season.sh spring
 ```
 
-That copies the chosen pack over `season.js`. Open the site, check the colors and scent details, then commit `season.js` when you are ready to publish.
+That copies the chosen pack over `season.js` and refreshes `og-image.png` to match. Open the site, check the colors and scent details, then commit `season.js` and `og-image.png` when you are ready to publish.
 
-You can also ask for a season to be started and reviewed. The homepage only shows the current season. The other packs stay in the repository so the next season can be started quickly. Anyone who opens those files can read the upcoming scent names, so start a season only when you are ready for those names to be public.
+### Preview a season before you publish
+
+Add `?preview=spring` (or `winter`, `fall`, `summer`) to the site address. That loads the season pack in your browser without changing `season.js`. The live homepage still shows only the current season in `season.js`.
+
+### What updates automatically
+
+When you start a season or use `?preview=`, the page updates:
+
+- Announcement bar, hero, collection headings, and signup copy
+- Season colors, scent cards, and hero color panels
+- Mailchimp jar checkboxes and group fields for that season
+- Meta description tags in the browser
+
+### What you still do when publishing
+
+- Run `./start-season.sh` for the season you want live
+- Review the site in the browser
+- Commit and push `season.js` and `og-image.png` together
+- Merge to `main` only when you are ready for the live site to change
+
+The logo, favicon, Mailchimp audience URL, spam field, CNAME, Instagram link, and contact email do not need to change when you switch seasons unless something about the business changes.
+
+You can also ask for a season to be started and reviewed. The other season packs stay in the repository so the next season can be started quickly. Anyone who opens those files can read the upcoming scent names, so start a season only when you are ready for those names to be public.
 
 To change a scent’s ingredients, description, notes, or colors, edit that season’s file in `seasons/`, then run `./start-season.sh` for the same season again.
 
