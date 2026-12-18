@@ -27,15 +27,30 @@ The favicon and social preview image are based on the same monogram.
 
 The preorder form posts straight to your Mailchimp audience (the address is `MAILCHIMP_ACTION` near the bottom of `index.html`). It sends first name, last name, email and the jar choices. Mailchimp's hidden spam-protection field is included, so leave it in.
 
-The current Christmas jars use Mailchimp group `23951`: Cranberry Orange (`group[23951][1]`) and Spiced Cider (`group[23951][2]`).
+Each scent in the current season file has a Mailchimp field, such as `group[23951][1]`. If you add or rename a scent in Mailchimp, update that field and the scent name in the matching file under `seasons/`, then start the season again.
 
-If you add or rename a scent in Mailchimp, update its field name and label in `index.html` to match.
+## Starting a season
 
-## Changing the collection
+The live page reads one file: `season.js`. That file holds the current season’s announcement, headings, colors, and two scents.
 
-The live page shows only the current collection. Upcoming seasonal scent names are kept off the public site.
+Ready season packs live in `seasons/`:
 
-When a new season is ready to announce, replace the two scent entries in the `SCENTS` list in `index.html`, including names, descriptions, notes, ingredients, and Mailchimp group fields. Update the collection headings and announcement text at the same time.
+- `christmas.js`
+- `fall.js`
+- `spring.js`
+- `summer.js`
+
+To start a season:
+
+```sh
+./start-season.sh fall
+```
+
+That copies the chosen pack over `season.js`. Open the site, check the colors and scent details, then commit `season.js` when you are ready to publish.
+
+You can also ask for a season to be started and reviewed. The homepage only shows the current season. The other packs stay in the repository so the next season can be started quickly. Anyone who opens those files can read the upcoming scent names, so start a season only when you are ready for those names to be public.
+
+To change a scent’s ingredients, description, notes, or colors, edit that season’s file in `seasons/`, then run `./start-season.sh` for the same season again.
 
 ## Custom domain
 
