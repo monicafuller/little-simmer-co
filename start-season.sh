@@ -1,6 +1,6 @@
 #!/bin/sh
 # Start a season on the live page.
-# Usage: ./start-season.sh christmas
+# Usage: ./start-season.sh winter
 #        ./start-season.sh fall
 #        ./start-season.sh spring
 #        ./start-season.sh summer
@@ -9,9 +9,9 @@ set -eu
 
 season="${1:-}"
 case "$season" in
-  christmas|fall|spring|summer) ;;
+  winter|fall|spring|summer) ;;
   *)
-    echo "Usage: ./start-season.sh christmas|fall|spring|summer" >&2
+    echo "Usage: ./start-season.sh winter|fall|spring|summer" >&2
     exit 1
     ;;
 esac

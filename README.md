@@ -35,7 +35,7 @@ The live page reads one file: `season.js`. That file holds the current season’
 
 Ready season packs live in `seasons/`:
 
-- `christmas.js`
+- `winter.js`
 - `fall.js`
 - `spring.js`
 - `summer.js`

@@ -1,18 +1,18 @@
 // Current season for the live site.
-// To start a season, run: ./start-season.sh christmas
+// To start a season, run: ./start-season.sh winter
 // Other ready seasons: fall, spring, summer.
 window.SEASON = {
-  id: "christmas",
-  name: "Christmas",
-  announce: "Christmas preorders open soon. Join the list for first access.",
-  collectionKicker: "Christmas collection",
+  id: "winter",
+  name: "Winter",
+  announce: "Winter preorders open soon. Join the list for first access.",
+  collectionKicker: "Winter collection",
   heroLead: "Warmth, layered ",
   heroEm: "by hand.",
-  heroNote: "Packaged to give. Two Christmas scents, made in small batches.",
-  scentsHeading: "Two Christmas scents",
+  heroNote: "Packaged to give. Two winter scents, made in small batches.",
+  scentsHeading: "Two winter scents",
   scentsLede: "Each jar is layered by hand and labeled with its ingredients. Preorders are not open yet. Join the list and we will write when they are.",
-  signupHeading: "Christmas preorders open soon",
-  orderAnswer: "Christmas preorders open soon. Join the list below and you will hear before they open to everyone, with pickup and shipping details.",
+  signupHeading: "Winter preorders open soon",
+  orderAnswer: "Winter preorders open soon. Join the list below and you will hear before they open to everyone, with pickup and shipping details.",
   colors: {
     accent: "#7A3040",
     accentDeep: "#642632",
@@ -28,7 +28,7 @@ window.SEASON = {
       id: "cranberry",
       mc: "group[23951][1]",
       name: "Cranberry Orange",
-      desc: "Bright, tart, and quietly festive. Sweet orange slices and cranberries over warm cinnamon and clove.",
+      desc: "Bright, tart, and quietly wintry. Sweet orange slices and cranberries over warm cinnamon and clove.",
       notes: ["Orange zest", "Cranberry", "Cinnamon, clove"],
       items: ["Orange slices", "Cranberries", "Cinnamon sticks", "Whole cloves"],
       color: "#7A3040",
