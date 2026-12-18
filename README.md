@@ -16,6 +16,16 @@ Each mark is provided as SVG and transparent PNG. Use the light files on pale ba
 
 The favicon and social preview image are based on the same monogram.
 
+## Viewing the redesign before it goes live
+
+**littlesimmerco.com** still shows the old site until you merge the redesign pull request into `main`. GitHub Pages only deploys `main` today.
+
+Ways to preview the new site:
+
+1. **Publish card in this chat** — If a preview was offered here, choose **Publish** on that card (private is fine: only you see it when signed in). Then open the link it gives you. Add season previews to the address bar, for example `?preview=spring` or `?preview=summer`.
+2. **GitHub Pages on the review branch** — In the repo, **Settings** → **Pages**, set **Branch** to `cursor/little-simmer-redesign-1599` and folder **/ (root)**. After a minute or two, open `https://monicafuller.github.io/little-simmer-co/` (your custom domain still points at `main` until you switch it back). When you are done reviewing, set Pages back to **main**.
+3. **On your computer** — Download or clone the `cursor/little-simmer-redesign-1599` branch, open a terminal in that folder, run `python3 -m http.server 8080`, then visit `http://localhost:8080/` in your browser.
+
 ## Hosting (GitHub Pages)
 
 1. In this repository on GitHub, open **Settings**, then **Pages**.
