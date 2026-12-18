@@ -29,6 +29,12 @@
   --cream:#FBF8F3;
   --ink:#2B2622;
   --clay:#8E5344;
+  --berry:#7A3040;
+  --berry-deep:#642632;
+  --amber:#A15A2A;
+  --sage:#5F6B52;
+  --blush:#F6E8E3;
+  --honey:#F7EBD8;
   --stone:#D9D0C4;
   --mute:#6F675F;
   --display:"Cormorant Garamond","Palatino Linotype",Palatino,serif;
@@ -41,35 +47,42 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);f
 img,svg{max-width:100%;display:block}
 a{color:inherit}
 p{margin:0}
-:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+:focus-visible{outline:2px solid var(--berry);outline-offset:3px}
 .wrap{width:min(1080px,calc(100% - 48px));margin:0 auto}
 h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;letter-spacing:-.01em}
 h1{font-size:clamp(2.8rem,7vw,5.2rem);line-height:.96}
 h2{font-size:clamp(2rem,4vw,3rem);line-height:1.05}
 h3{font-size:1.7rem;line-height:1.15}
-.kicker{font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--clay)}
+.kicker{font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--berry)}
 .lede{max-width:34rem;color:var(--mute);font-size:1.12rem}
 section[id]{scroll-margin-top:96px}
 
-.announce{padding:12px 24px;text-align:center;font-size:.88rem;letter-spacing:.04em;color:var(--mute);border-bottom:1px solid var(--stone)}
+.announce{padding:12px 24px;text-align:center;font-size:.88rem;letter-spacing:.04em;color:#F7EDE8;background:var(--berry)}
 header{position:sticky;top:0;z-index:10;background:rgba(244,239,231,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--stone)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
 .brand{display:flex;align-items:center;text-decoration:none}
 .brand img{height:42px;width:auto}
 nav{display:flex;gap:28px}
-nav a{text-decoration:none;font-size:.95rem;color:var(--mute)}
-nav a:hover{color:var(--ink)}
+nav a{text-decoration:none;font-size:.95rem;color:var(--mute);border-bottom:1px solid transparent;padding-bottom:2px}
+nav a:hover{color:var(--berry);border-color:var(--berry)}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:var(--paper);border:1px solid var(--ink);border-radius:999px;padding:13px 22px;font:500 .92rem var(--body);letter-spacing:.04em;text-decoration:none;cursor:pointer}
-.btn:hover{background:#1d1916}
-.btn.ghost{background:transparent;color:var(--ink)}
-.btn.ghost:hover{background:rgba(43,38,34,.05)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--berry);color:#F7EDE8;border:1px solid var(--berry);border-radius:999px;padding:13px 22px;font:500 .92rem var(--body);letter-spacing:.04em;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--berry-deep);border-color:var(--berry-deep)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:rgba(122,48,64,.06);color:var(--berry);border-color:var(--berry)}
 .btn.small{padding:9px 16px;font-size:.84rem}
 
 .hero{padding:96px 0 88px}
-.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:end}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:end}
 .hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
-.hero-note{padding:28px 0 0;border-top:1px solid var(--stone);color:var(--mute);max-width:18rem}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--berry)}
+.hero-side{display:flex;flex-direction:column;gap:18px}
+.swatches{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:220px}
+.swatch{display:flex;align-items:flex-end;padding:18px;color:#F7EDE8;min-height:220px}
+.swatch span{font-family:var(--display);font-size:1.35rem;line-height:1.1}
+.swatch.cranberry{background:var(--berry)}
+.swatch.cider{background:var(--amber)}
+.hero-note{padding:22px 0 0;border-top:1px solid var(--stone);color:var(--mute)}
 .hero-note strong{display:block;color:var(--ink);font-weight:500;margin-bottom:6px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 
@@ -79,9 +92,15 @@ nav a:hover{color:var(--ink)}
 .head{display:flex;flex-direction:column;gap:14px;margin-bottom:48px;max-width:36rem}
 
 .scents{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.scent{background:var(--cream);border:1px solid var(--stone);padding:36px 32px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.scent{background:var(--cream);border:1px solid var(--stone);border-top:6px solid var(--berry);padding:32px 32px 36px;display:flex;flex-direction:column;gap:18px;min-width:0}
 .scent p{color:var(--mute)}
-.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--stone);border-bottom:1px solid var(--stone)}
+.scent-cranberry{background:var(--blush);border-color:#E4C9C2;border-top-color:var(--berry)}
+.scent-cranberry .kicker,.scent-cranberry .ings span{color:var(--berry)}
+.scent-cranberry .ings span{border-color:#E0C2BA;background:rgba(255,255,255,.45)}
+.scent-cider{background:var(--honey);border-color:#E6D3B4;border-top-color:var(--amber)}
+.scent-cider .kicker,.scent-cider .ings span{color:var(--amber)}
+.scent-cider .ings span{border-color:#E2CBA8;background:rgba(255,255,255,.45)}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:18px 0;border-top:1px solid rgba(43,38,34,.1);border-bottom:1px solid rgba(43,38,34,.1)}
 .meta small{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:4px}
 .meta span{font-family:var(--display);font-size:1.15rem}
 .ings{display:flex;flex-wrap:wrap;gap:8px}
@@ -92,10 +111,13 @@ nav a:hover{color:var(--ink)}
 
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
 .steps article{padding-top:8px}
-.steps .num{font-family:var(--display);font-size:2rem;color:var(--clay);margin-bottom:12px}
+.steps .num{font-family:var(--display);font-size:2rem;color:var(--berry);margin-bottom:12px}
+.steps article:nth-child(2) .num{color:var(--amber)}
+.steps article:nth-child(3) .num{color:var(--sage)}
 .steps p{color:var(--mute);margin-top:10px}
 .safety{margin-top:40px;padding-top:24px;border-top:1px solid var(--stone);color:var(--mute);max-width:40rem}
 
+#gifting{background:linear-gradient(180deg,#F7EBE4 0%,var(--paper) 100%)}
 .gift{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
 .occasions{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--stone)}
 .occasions div{padding:18px 0;border-bottom:1px solid var(--stone);display:flex;justify-content:space-between;gap:16px}
@@ -108,16 +130,16 @@ details{border-bottom:1px solid var(--stone);padding:20px 0}
 details:first-child{padding-top:0}
 summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--clay);font-weight:400;font-size:1.3rem;line-height:1}
+summary::after{content:"+";color:var(--berry);font-weight:400;font-size:1.3rem;line-height:1}
 details[open] summary::after{content:"–"}
 details p{margin-top:10px;color:var(--mute);max-width:38rem}
 
-.preorder{padding:96px 0;background:var(--ink);color:var(--paper)}
-.preorder .kicker{color:#D7B2A6}
+.preorder{padding:96px 0;background:#3A2428;color:var(--paper)}
+.preorder .kicker{color:#E2B7AE}
 .preorder .lede{color:#C9C0B6}
 .signup{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
 .perks{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;color:#C9C0B6}
-.perks li{padding-left:16px;border-left:1px solid #8E5344}
+.perks li{padding-left:16px;border-left:1px solid #C98478}
 form{display:flex;flex-direction:column;gap:18px;background:var(--paper);color:var(--ink);padding:32px}
 label,legend{font-weight:600;font-size:.9rem}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -126,7 +148,7 @@ input[type=text]:focus,input[type=email]:focus{border-color:var(--ink);outline:n
 fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
 fieldset legend{padding:0;margin-bottom:8px}
 .chk{display:flex;align-items:center;gap:10px;font-weight:400;cursor:pointer}
-.chk input{width:18px;height:18px;accent-color:var(--clay)}
+.chk input{width:18px;height:18px;accent-color:var(--berry)}
 form .btn{width:100%;border-radius:0}
 #msg{padding:14px 16px;background:#E7DFD3;font-size:.92rem}
 #msg[hidden]{display:none}
@@ -148,7 +170,9 @@ footer a:hover{color:var(--ink)}
   .bar{flex-wrap:wrap;padding:12px 0 10px}
   nav{order:3;width:100%;gap:16px 20px;flex-wrap:wrap}
   section[id]{scroll-margin-top:132px}
-  .hero-note{max-width:none;padding-top:24px}
+  .hero-note{max-width:none}
+  .swatches{min-height:160px}
+  .swatch{min-height:160px}
   .occasions{grid-template-columns:1fr}
   .occasions div:nth-child(even){border-left:0;padding-left:0}
   .occasions div:nth-child(odd){padding-right:0}
@@ -192,14 +216,20 @@ footer a:hover{color:var(--ink)}
     <div class="wrap">
       <div class="hero-copy">
         <span class="kicker">Christmas collection</span>
-        <h1>Warmth, layered by hand.</h1>
+        <h1>Warmth, layered <em>by hand.</em></h1>
         <p class="lede">Small-batch simmer pot mixes of dried fruit, whole spices, and herbs, packed in a 16 oz mason jar. Pour the jar into water, simmer gently, and let the scent settle through the room.</p>
         <div class="ctas">
           <a class="btn" href="#preorder">Join the preorder list</a>
           <a class="btn ghost" href="#how">How it works</a>
         </div>
       </div>
-      <p class="hero-note"><strong>$15 per jar</strong>Packaged to give. Two Christmas scents, made in small batches.</p>
+      <div class="hero-side">
+        <div class="swatches" aria-hidden="true">
+          <div class="swatch cranberry"><span>Cranberry Orange</span></div>
+          <div class="swatch cider"><span>Spiced Cider</span></div>
+        </div>
+        <p class="hero-note"><strong>$15 per jar</strong>Packaged to give. Two Christmas scents, made in small batches.</p>
+      </div>
     </div>
   </section>
 
@@ -372,7 +402,7 @@ var SCENTS = [
 ];
 
 document.getElementById("scent-list").innerHTML = SCENTS.map(function(s){
-  return '<article class="scent">'+
+  return '<article class="scent scent-'+s.id+'">'+
     '<span class="kicker">16 oz jar</span>'+
     '<h3>'+s.name+'</h3>'+
     '<p>'+s.desc+'</p>'+
