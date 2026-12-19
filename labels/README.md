@@ -1,6 +1,6 @@
 # Pouch back labels
 
-Printable labels for **ClearBags ZBGW4H**-style pouches (clear front, **white back**). Each file is **6" × 9"** at 300 dpi — sized to cover most of the white back panel.
+Printable labels for **ClearBags ZBGW4H**-style pouches (clear front, **white back**). Each file is **6" × 9"** at 300 dpi — sized to cover most of the white back panel. Layout includes the **horizontal LS logo**, tagline, ingredients, simmer steps, **reuse (2–3 simmers)**, and safety/footer lines.
 
 ## Build
 

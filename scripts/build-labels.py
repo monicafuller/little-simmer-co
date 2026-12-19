@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 SEASONS = ROOT / "seasons"
 OUT = ROOT / "labels" / "pouch-back"
+LOGO = ROOT / "brand" / "logo-horizontal-light.png"
 FONT_DIR = Path("/tmp/ls-fonts")
 
 W, H = 1800, 2700  # 6" x 9" at 300 dpi
@@ -21,15 +22,35 @@ def load_fonts():
     body = FONT_DIR / "SourceSans3-Regular.ttf"
     body_sm = FONT_DIR / "SourceSans3-Regular.ttf"
     bold = FONT_DIR / "SourceSans3-SemiBold.ttf"
+    italic = FONT_DIR / "CormorantGaramond-Italic.ttf"
     if not display.exists():
         display = body
+    if not italic.exists():
+        italic = display
     return (
-        ImageFont.truetype(str(display), 96),
-        ImageFont.truetype(str(display), 72),
-        ImageFont.truetype(str(body), 40),
-        ImageFont.truetype(str(body_sm), 34),
-        ImageFont.truetype(str(bold), 36),
+        ImageFont.truetype(str(display), 92),
+        ImageFont.truetype(str(italic), 40),
+        ImageFont.truetype(str(body), 38),
+        ImageFont.truetype(str(body_sm), 32),
+        ImageFont.truetype(str(bold), 34),
     )
+
+
+def paste_logo(img: Image.Image) -> int:
+    """Return y offset below the branding block."""
+    if not LOGO.exists():
+        return MARGIN + 20
+    logo = Image.open(LOGO).convert("RGBA")
+    max_w = W - 2 * MARGIN
+    scale = min(1.0, max_w / logo.width, 200 / logo.height)
+    nw, nh = int(logo.width * scale), int(logo.height * scale)
+    logo = logo.resize((nw, nh), Image.Resampling.LANCZOS)
+    x = (W - nw) // 2
+    y = MARGIN + 8
+    layer = img.convert("RGBA")
+    layer.paste(logo, (x, y), logo)
+    img.paste(layer.convert("RGB"))
+    return y + nh + 36
 
 
 def parse_scents(path: Path):
@@ -73,7 +94,7 @@ def hex_rgb(code: str):
 
 
 def draw_label(s: dict, fonts) -> Image.Image:
-    f_title, f_brand, f_body, f_sm, f_bold = fonts
+    f_title, f_tag, f_body, f_sm, f_bold = fonts
     paper = (251, 248, 243)
     ink = (43, 38, 34)
     mute = (111, 103, 95)
@@ -81,17 +102,22 @@ def draw_label(s: dict, fonts) -> Image.Image:
     img = Image.new("RGB", (W, H), paper)
     draw = ImageDraw.Draw(img)
     draw.rectangle((0, 0, W, ACCENT_H), fill=hex_rgb(s["color"]))
+    draw.rectangle((0, ACCENT_H, W, ACCENT_H + 6), fill=hex_rgb(s["color"]))
 
-    y = MARGIN + 20
-    draw.text((MARGIN, y), "Little Simmer Co.", font=f_brand, fill=ink)
-    y += 100
+    y = paste_logo(img)
+    draw = ImageDraw.Draw(img)
+    tag = "Small-batch simmer pot mixes · hand-layered just for you"
+    tw = draw.textlength(tag, font=f_tag)
+    draw.text(((W - tw) / 2, y), tag, font=f_tag, fill=mute)
+    y += 58
+
     draw.text((MARGIN, y), s["name"], font=f_title, fill=ink)
-    y += 110
+    y += 100
     draw.text((MARGIN, y), s["season"].upper() + " · SIMMER POUCH", font=f_bold, fill=mute)
-    y += 70
+    y += 58
 
     draw.line((MARGIN, y, W - MARGIN, y), fill=(217, 208, 196), width=2)
-    y += 50
+    y += 44
 
     draw.text((MARGIN, y), "Ingredients", font=f_bold, fill=ink)
     y += 52
@@ -117,8 +143,20 @@ def draw_label(s: dict, fonts) -> Image.Image:
     for step in steps:
         for line in textwrap.wrap(step, width=52):
             draw.text((MARGIN, y), line, font=f_body, fill=ink)
-            y += 46
-    y += 40
+            y += 44
+    y += 28
+
+    draw.text((MARGIN, y), "Simmer again (2–3 times)", font=f_bold, fill=ink)
+    y += 48
+    reuse = (
+        "When you are finished, let the pot cool, cover it, and refrigerate. "
+        "Within a few days, add fresh water and simmer gently again. "
+        "Most mixes are lovely for 2–3 simmer sessions."
+    )
+    for line in textwrap.wrap(reuse, width=52):
+        draw.text((MARGIN, y), line, font=f_body, fill=ink)
+        y += 44
+    y += 28
 
     draw.line((MARGIN, y, W - MARGIN, y), fill=(217, 208, 196), width=2)
     y += 48
@@ -130,7 +168,7 @@ def draw_label(s: dict, fonts) -> Image.Image:
         draw.text((MARGIN, y), line, font=f_sm, fill=mute)
         y += 42
 
-    y = H - MARGIN - 80
+    y = H - MARGIN - 120
     draw.text((MARGIN, y), "littlesimmerco.com  ·  @littlesimmerco", font=f_sm, fill=mute)
     draw.text(
         (MARGIN, y + 42),
