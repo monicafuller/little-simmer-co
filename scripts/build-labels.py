@@ -130,7 +130,8 @@ def draw_label(s: dict, fonts) -> Image.Image:
         mute,
         58,
     )
-    y = text_centered(draw, y, s["name"], f_title, ink, 100)
+    y = text_centered(draw, y, s["name"], f_title, ink, 118)
+    y += 32
     y = text_centered(
         draw, y, s["season"].upper() + " · SIMMER POUCH", f_bold, mute, 58
     )
