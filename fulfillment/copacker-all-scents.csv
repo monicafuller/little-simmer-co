@@ -1,0 +1,9 @@
+season,season_id,scent,scent_id,sku,items,label_png,mailchimp_field
+Winter,winter,Cranberry Orange,cranberry,LS-WIN-cranberry,Orange slices; Cranberries; Cinnamon sticks; Whole cloves,labels/pouch-back/cranberry-orange.png,group[23951][1]
+Winter,winter,Spiced Cider,cider,LS-WIN-cider,Apple slices; Orange slices; Cinnamon sticks; Cloves; Star anise,labels/pouch-back/spiced-cider.png,group[23951][2]
+Fall,fall,Pumpkin Spice,pumpkin,LS-FAL-pumpkin,Orange peel; Cinnamon sticks; Whole cloves; Dried ginger; Nutmeg,labels/pouch-back/pumpkin-spice.png,group[23952][4]
+Fall,fall,Orchard Pear,pear,LS-FAL-pear,Pear slices; Vanilla bean; Cinnamon sticks; Orange peel,labels/pouch-back/orchard-pear.png,group[23952][8]
+Spring,spring,Lemon Lavender,lavender,LS-SPR-lavender,Lemon slices; Lavender buds; Rosemary,labels/pouch-back/lemon-lavender.png,group[23953][16]
+Spring,spring,Rose Citrus,rose,LS-SPR-rose,Rose petals; Orange or grapefruit peel; Vanilla bean,labels/pouch-back/rose-citrus.png,group[23953][32]
+Summer,summer,Peach Ginger,peach,LS-SUM-peach,Dried peach; Dried ginger; Mint,labels/pouch-back/peach-ginger.png,group[23954][64]
+Summer,summer,Berry Mint,berry,LS-SUM-berry,Dried berries; Mint; Lemon slices,labels/pouch-back/berry-mint.png,group[23954][128]
