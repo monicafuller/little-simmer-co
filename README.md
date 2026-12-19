@@ -55,8 +55,11 @@ python3 scripts/build-labels.py
 | Printable table + packing list (browser) | **https://littlesimmerco.com/scents/** |
 | Same info as Markdown in the repo | `scents/INGREDIENTS.md` |
 | Machine-readable export | `scents/guide.json` |
+| Copacker / packing (per season) | `fulfillment/season-winter.md` (etc.) and `fulfillment/copacker-all-scents.csv` |
 
 The **scent notes** on the website (`notes` in each season file) are for marketing copy on the cards; **items** are what you actually layer in the pouch and print on labels.
+
+When you rotate seasons, `./start-season.sh` refreshes the scent guide and points you at the matching **`fulfillment/season-<season>.md`** handoff. See `fulfillment/README.md` for the full checklist.
 
 ## Pouch labels
 

@@ -2,12 +2,21 @@
 """Build human + machine-readable scent ingredient reference from seasons/*.js."""
 from __future__ import annotations
 
+import csv
 import json
 from pathlib import Path
 
-from season_scents import ROOT, load_all_scents, slug
+from season_scents import (
+    ROOT,
+    SEASON_ORDER,
+    load_all_scents,
+    load_scents_by_season,
+    product_sku,
+    slug,
+)
 
 OUT_DIR = ROOT / "scents"
+FULFILL = ROOT / "fulfillment"
 MD = OUT_DIR / "INGREDIENTS.md"
 JSON_OUT = OUT_DIR / "guide.json"
 HTML = OUT_DIR / "index.html"
@@ -28,7 +37,7 @@ def write_markdown(scents: list[dict]) -> None:
         "python3 scripts/build-labels.py",
         "```",
         "",
-        "That refreshes this guide, pouch labels, and `labels/scents.json`.",
+        "That refreshes this guide, `fulfillment/` copacker handoffs, pouch labels, and `labels/scents.json`.",
         "",
         "| Season | Scent | In the pouch (`items`) | Scent notes (site) | Mailchimp field |",
         "| --- | --- | --- | --- | --- |",
@@ -58,9 +67,107 @@ def write_json(scents: list[dict]) -> None:
     payload = {
         "updatedFrom": "seasons/*.js",
         "scentCount": len(scents),
-        "scents": [{**s, "slug": slug(s["name"])} for s in scents],
+        "scents": [
+            {
+                **s,
+                "slug": slug(s["name"]),
+                "sku": product_sku(s["seasonId"], s["id"]),
+                "labelPng": f"labels/pouch-back/{slug(s['name'])}.png",
+            }
+            for s in scents
+        ],
     }
     JSON_OUT.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+
+PACKAGING_LINES = [
+    "- **Pouch:** clear front, white back stand-up (e.g. ClearBags ZBGW4H).",
+    "- **Back label:** 6×9\" matte adhesive, file in `labels/pouch-back/` (white back of pouch).",
+    "- **Insert:** instruction card with simmer steps and **littlesimmerco.com/#how**.",
+    "- **Suggested retail:** $15 per pouch.",
+    "- **Fragrance only:** not for consumption; label includes safety line.",
+]
+
+
+def write_copacker_handoffs(scents: list[dict]) -> None:
+    FULFILL.mkdir(parents=True, exist_ok=True)
+    csv_path = FULFILL / "copacker-all-scents.csv"
+    by_season = load_scents_by_season()
+
+    with csv_path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(
+            [
+                "season",
+                "season_id",
+                "scent",
+                "scent_id",
+                "sku",
+                "items",
+                "label_png",
+                "mailchimp_field",
+            ]
+        )
+        for s in scents:
+            w.writerow(
+                [
+                    s["season"],
+                    s["seasonId"],
+                    s["name"],
+                    s["id"],
+                    product_sku(s["seasonId"], s["id"]),
+                    "; ".join(s["items"]),
+                    f"labels/pouch-back/{slug(s['name'])}.png",
+                    s.get("mc") or "",
+                ]
+            )
+
+    for season_id in SEASON_ORDER:
+        season_scents = by_season.get(season_id, [])
+        if not season_scents:
+            continue
+        season_name = season_scents[0]["season"]
+        lines = [
+            f"# {season_name} collection — production handoff",
+            "",
+            "This file is **generated** from `seasons/"
+            + f"{season_id}.js"
+            + "`. Edit that season pack, then run `python3 scripts/build_scent_guide.py`.",
+            "",
+            "## Packaging (every scent this season)",
+            "",
+            *PACKAGING_LINES,
+            "",
+            "## Products",
+            "",
+        ]
+        for s in season_scents:
+            sku = product_sku(season_id, s["id"])
+            label = f"labels/pouch-back/{slug(s['name'])}.png"
+            items = ", ".join(s["items"])
+            lines.extend(
+                [
+                    f"### {s['name']} (`{sku}`)",
+                    "",
+                    f"**In the pouch:** {items}",
+                    "",
+                    f"**Website description:** {s['desc']}",
+                    "",
+                    f"**Back label file:** `{label}`",
+                    "",
+                    "**Net weight per pouch:** _____ oz (_____ g) — fill in after you weigh a filled pouch.",
+                    "",
+                    "**Layer order & approximate amount per pouch (fill in for your copacker):**",
+                    "",
+                    "- ",
+                    "- ",
+                    "- ",
+                    "",
+                ]
+            )
+        lines.append("")
+        out = FULFILL / f"season-{season_id}.md"
+        out.write_text("\n".join(lines), encoding="utf-8")
 
 
 def write_html() -> None:
@@ -148,9 +255,13 @@ def main() -> None:
     scents = load_all_scents()
     write_markdown(scents)
     write_json(scents)
+    write_copacker_handoffs(scents)
     write_html()
-    for p in (MD, JSON_OUT, HTML):
-        print(p.relative_to(ROOT))
+    paths = [MD, JSON_OUT, HTML, FULFILL / "copacker-all-scents.csv"]
+    paths.extend(FULFILL / f"season-{sid}.md" for sid in SEASON_ORDER)
+    for p in paths:
+        if p.exists():
+            print(p.relative_to(ROOT))
 
 
 if __name__ == "__main__":

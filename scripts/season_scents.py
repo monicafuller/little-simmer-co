@@ -49,12 +49,16 @@ def parse_season_file(path: Path) -> tuple[str, str, list[dict]]:
     return season_id, season_name, scents
 
 
-def load_all_scents() -> list[dict]:
+def load_scents_by_season() -> dict[str, list[dict]]:
     by_season: dict[str, list[dict]] = {}
     for path in sorted(SEASONS.glob("*.js")):
         season_id, _, scents = parse_season_file(path)
         by_season[season_id] = scents
+    return by_season
 
+
+def load_all_scents() -> list[dict]:
+    by_season = load_scents_by_season()
     ordered: list[dict] = []
     for sid in SEASON_ORDER:
         ordered.extend(by_season.get(sid, []))
@@ -66,3 +70,8 @@ def load_all_scents() -> list[dict]:
 
 def slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def product_sku(season_id: str, scent_id: str) -> str:
+    code = season_id[:3].upper()
+    return f"LS-{code}-{scent_id}"
