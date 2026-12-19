@@ -1,0 +1,104 @@
+[
+  {
+    "id": "pumpkin",
+    "name": "Pumpkin Spice",
+    "season": "Fall",
+    "desc": "Warm and cozy, like the first cool evening. Orange peel and ginger over cinnamon, clove and nutmeg.",
+    "color": "#8C4A28",
+    "items": [
+      "Orange peel",
+      "Cinnamon sticks",
+      "Whole cloves",
+      "Dried ginger",
+      "Nutmeg"
+    ]
+  },
+  {
+    "id": "pear",
+    "name": "Orchard Pear",
+    "season": "Fall",
+    "desc": "Soft and sweet. Pear slices and vanilla bean with a little cinnamon and orange peel.",
+    "color": "#6E7340",
+    "items": [
+      "Pear slices",
+      "Vanilla bean",
+      "Cinnamon sticks",
+      "Orange peel"
+    ]
+  },
+  {
+    "id": "lavender",
+    "name": "Lemon Lavender",
+    "season": "Spring",
+    "desc": "Clean and calming. Lemon slices and lavender buds with a sprig of rosemary.",
+    "color": "#9A88B0",
+    "items": [
+      "Lemon slices",
+      "Lavender buds",
+      "Rosemary"
+    ]
+  },
+  {
+    "id": "rose",
+    "name": "Rose Citrus",
+    "season": "Spring",
+    "desc": "Fresh and floral. Rose petals and citrus peel with a touch of vanilla.",
+    "color": "#D48498",
+    "items": [
+      "Rose petals",
+      "Orange or grapefruit peel",
+      "Vanilla bean"
+    ]
+  },
+  {
+    "id": "peach",
+    "name": "Peach Ginger",
+    "season": "Summer",
+    "desc": "Juicy and bright. Dried peach and ginger with a handful of mint.",
+    "color": "#F0A05A",
+    "items": [
+      "Dried peach",
+      "Dried ginger",
+      "Mint"
+    ]
+  },
+  {
+    "id": "berry",
+    "name": "Berry Mint",
+    "season": "Summer",
+    "desc": "Sweet and cool. Dried berries with mint and a slice of lemon.",
+    "color": "#4A9B88",
+    "items": [
+      "Dried berries",
+      "Mint",
+      "Lemon slices"
+    ]
+  },
+  {
+    "id": "cranberry",
+    "name": "Cranberry Orange",
+    "season": "Winter",
+    "desc": "Bright, tart, and quietly wintry. Sweet orange slices and cranberries over warm cinnamon and clove.",
+    "color": "#7A3040",
+    "items": [
+      "Orange slices",
+      "Cranberries",
+      "Cinnamon sticks",
+      "Whole cloves"
+    ]
+  },
+  {
+    "id": "cider",
+    "name": "Spiced Cider",
+    "season": "Winter",
+    "desc": "Like a warm mug by the fire. Apple slices and orange with cinnamon, clove, and star anise.",
+    "color": "#A15A2A",
+    "items": [
+      "Apple slices",
+      "Orange slices",
+      "Cinnamon sticks",
+      "Cloves",
+      "Star anise"
+    ]
+  }
+]
