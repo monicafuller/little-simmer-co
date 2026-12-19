@@ -4,7 +4,7 @@ window.SEASON = {
   name: "Fall",
   announce: "Fall preorders open soon. Join the list for first access.",
   metaDescription: "Hand-layered simmer pot mixes in clear-front pouches. Fall preorders open soon. Join the list.",
-  productLine: "Small-batch simmer pot mixes of dried fruit, whole spices, and herbs, hand-layered in a clear-front pouch. Empty the pouch into water, simmer gently, and let the scent settle through the room.",
+  productLine: "Hand-layered just for you. Empty the pouch into water, simmer gently, and let the scent settle through the room.",
   collectionKicker: "Fall collection",
   heroLead: "Warmth, layered ",
   heroEm: "by hand.",
