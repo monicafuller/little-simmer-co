@@ -170,16 +170,16 @@ def draw_label(s: dict, fonts) -> Image.Image:
     )
     y += 40
 
-    y = text_centered(draw, y, "How to simmer", f_bold, ink, 52)
-    steps = [
-        "1. Empty the full pouch into a saucepan or stockpot.",
-        "2. Fill the pot about two-thirds with water.",
-        "3. Simmer gently on low heat; add water as needed.",
-        "4. Stay nearby—never let the pot boil dry.",
-    ]
-    for step in steps:
-        y = text_centered_one(draw, y, step, f_body, f_sm, ink, 44)
-    y += 28
+    y = text_centered_one(
+        draw,
+        y,
+        "How to simmer: see the card inside your pouch, or littlesimmerco.com/#how",
+        f_body,
+        f_sm,
+        ink,
+        48,
+    )
+    y += 44
 
     y = text_centered(draw, y, "Simmer again (2–3 times)", f_bold, ink, 48)
     reuse = (
