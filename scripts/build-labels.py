@@ -93,6 +93,22 @@ def hex_rgb(code: str):
     return tuple(int(code[i : i + 2], 16) for i in (0, 2, 4))
 
 
+def text_centered(draw, y: float, text: str, font, fill, line_gap: int) -> float:
+    tw = draw.textlength(text, font=font)
+    draw.text(((W - tw) / 2, y), text, font=font, fill=fill)
+    return y + line_gap
+
+
+def wrap_centered(
+    draw, y: float, text: str, font, fill, width: int, line_gap: int
+) -> float:
+    for line in textwrap.wrap(text, width=width):
+        tw = draw.textlength(line, font=font)
+        draw.text(((W - tw) / 2, y), line, font=font, fill=fill)
+        y += line_gap
+    return y
+
+
 def draw_label(s: dict, fonts) -> Image.Image:
     f_title, f_tag, f_body, f_sm, f_bold = fonts
     paper = (251, 248, 243)
@@ -106,34 +122,40 @@ def draw_label(s: dict, fonts) -> Image.Image:
 
     y = paste_logo(img)
     draw = ImageDraw.Draw(img)
-    tag = "Small-batch simmer pot mixes · hand-layered just for you"
-    tw = draw.textlength(tag, font=f_tag)
-    draw.text(((W - tw) / 2, y), tag, font=f_tag, fill=mute)
-    y += 58
-
-    draw.text((MARGIN, y), s["name"], font=f_title, fill=ink)
-    y += 100
-    draw.text((MARGIN, y), s["season"].upper() + " · SIMMER POUCH", font=f_bold, fill=mute)
-    y += 58
+    y = text_centered(
+        draw,
+        y,
+        "Small-batch simmer pot mixes · hand-layered just for you",
+        f_tag,
+        mute,
+        58,
+    )
+    y = text_centered(draw, y, s["name"], f_title, ink, 100)
+    y = text_centered(
+        draw, y, s["season"].upper() + " · SIMMER POUCH", f_bold, mute, 58
+    )
 
     draw.line((MARGIN, y, W - MARGIN, y), fill=(217, 208, 196), width=2)
     y += 44
 
-    draw.text((MARGIN, y), "Ingredients", font=f_bold, fill=ink)
-    y += 52
+    y = text_centered(draw, y, "Ingredients", f_bold, ink, 52)
     ing = ", ".join(s["items"]) if s["items"] else s["desc"]
-    for line in textwrap.wrap(ing, width=48):
-        draw.text((MARGIN, y), line, font=f_body, fill=ink)
-        y += 48
+    y = wrap_centered(draw, y, ing, f_body, ink, 44, 48)
     y += 30
 
-    draw.text((MARGIN, y), "Net weight", font=f_bold, fill=ink)
-    y += 52
-    draw.text((MARGIN, y), "_____ oz (_____ g)  — fill in after you weigh a filled pouch", font=f_sm, fill=mute)
-    y += 80
+    y = text_centered(draw, y, "Net weight", f_bold, ink, 52)
+    y = wrap_centered(
+        draw,
+        y,
+        "_____ oz (_____ g)  — fill in after you weigh a filled pouch",
+        f_sm,
+        mute,
+        50,
+        40,
+    )
+    y += 40
 
-    draw.text((MARGIN, y), "How to simmer", font=f_bold, fill=ink)
-    y += 52
+    y = text_centered(draw, y, "How to simmer", f_bold, ink, 52)
     steps = [
         "1. Empty the entire pouch into a saucepan or small stockpot.",
         "2. Add water until the pot is about two-thirds full.",
@@ -141,21 +163,16 @@ def draw_label(s: dict, fonts) -> Image.Image:
         "4. Stay in the kitchen while the pot is on. Never let it boil dry.",
     ]
     for step in steps:
-        for line in textwrap.wrap(step, width=52):
-            draw.text((MARGIN, y), line, font=f_body, fill=ink)
-            y += 44
+        y = wrap_centered(draw, y, step, f_body, ink, 50, 44)
     y += 28
 
-    draw.text((MARGIN, y), "Simmer again (2–3 times)", font=f_bold, fill=ink)
-    y += 48
+    y = text_centered(draw, y, "Simmer again (2–3 times)", f_bold, ink, 48)
     reuse = (
         "When you are finished, let the pot cool, cover it, and refrigerate. "
         "Within a few days, add fresh water and simmer gently again. "
         "Most mixes are lovely for 2–3 simmer sessions."
     )
-    for line in textwrap.wrap(reuse, width=52):
-        draw.text((MARGIN, y), line, font=f_body, fill=ink)
-        y += 44
+    y = wrap_centered(draw, y, reuse, f_body, ink, 50, 44)
     y += 28
 
     draw.line((MARGIN, y, W - MARGIN, y), fill=(217, 208, 196), width=2)
@@ -164,23 +181,28 @@ def draw_label(s: dict, fonts) -> Image.Image:
         "For home fragrance only. Not for consumption. "
         "Keep out of reach of children and pets."
     )
-    for line in textwrap.wrap(warn, width=55):
-        draw.text((MARGIN, y), line, font=f_sm, fill=mute)
-        y += 42
+    y = wrap_centered(draw, y, warn, f_sm, mute, 52, 42)
+    y += 24
 
-    y = H - MARGIN - 120
-    draw.text((MARGIN, y), "littlesimmerco.com  ·  @littlesimmerco", font=f_sm, fill=mute)
-    draw.text(
-        (MARGIN, y + 42),
-        "Questions: monicapaigefuller@gmail.com",
-        font=f_sm,
-        fill=mute,
+    footer_y = H - MARGIN - 130
+    text_centered(
+        draw, footer_y, "littlesimmerco.com  ·  @littlesimmerco", f_sm, mute, 42
     )
-    draw.text(
-        (MARGIN, y + 84),
+    text_centered(
+        draw,
+        footer_y + 42,
+        "Questions: monicapaigefuller@gmail.com",
+        f_sm,
+        mute,
+        42,
+    )
+    text_centered(
+        draw,
+        footer_y + 84,
         "Add your business address here before selling (required on food packaging).",
-        font=f_sm,
-        fill=mute,
+        f_sm,
+        mute,
+        42,
     )
     return img
 
