@@ -37,6 +37,27 @@ Ways to preview the new site:
 
 The preorder form posts straight to your Mailchimp audience (the address is `MAILCHIMP_ACTION` near the bottom of `index.html`). It sends first name, last name, email and scent choices. Mailchimp's hidden spam-protection field is included, so leave it in.
 
+## Scent ingredients (your cheat sheet)
+
+Every scent’s **in-the-pouch** ingredient list lives in `seasons/winter.js`, `fall.js`, `spring.js`, and `summer.js` (`items` on each scent). That is the only place to edit recipes.
+
+After you change ingredients, names, or Mailchimp fields, refresh the reference and labels:
+
+```sh
+python3 scripts/build_scent_guide.py
+python3 scripts/build-labels.py
+```
+
+(`build-labels.py` also runs the scent guide so you can use that one command if you prefer.)
+
+| What | Where |
+| --- | --- |
+| Printable table + packing list (browser) | **https://littlesimmerco.com/scents/** |
+| Same info as Markdown in the repo | `scents/INGREDIENTS.md` |
+| Machine-readable export | `scents/guide.json` |
+
+The **scent notes** on the website (`notes` in each season file) are for marketing copy on the cards; **items** are what you actually layer in the pouch and print on labels.
+
 ## Pouch labels
 
 Printable back-panel labels for each scent live in `labels/`. See `labels/README.md`. Regenerate after ingredient changes:

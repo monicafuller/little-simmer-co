@@ -1,0 +1,172 @@
+{
+  "updatedFrom": "seasons/*.js",
+  "scentCount": 8,
+  "scents": [
+    {
+      "id": "cranberry",
+      "name": "Cranberry Orange",
+      "seasonId": "winter",
+      "season": "Winter",
+      "desc": "Bright, tart, and quietly wintry. Sweet orange slices and cranberries over warm cinnamon and clove.",
+      "mc": "group[23951][1]",
+      "items": [
+        "Orange slices",
+        "Cranberries",
+        "Cinnamon sticks",
+        "Whole cloves"
+      ],
+      "notes": [
+        "Orange zest",
+        "Cranberry",
+        "Cinnamon, clove"
+      ],
+      "color": "#7A3040",
+      "slug": "cranberry-orange"
+    },
+    {
+      "id": "cider",
+      "name": "Spiced Cider",
+      "seasonId": "winter",
+      "season": "Winter",
+      "desc": "Like a warm mug by the fire. Apple slices and orange with cinnamon, clove, and star anise.",
+      "mc": "group[23951][2]",
+      "items": [
+        "Apple slices",
+        "Orange slices",
+        "Cinnamon sticks",
+        "Cloves",
+        "Star anise"
+      ],
+      "notes": [
+        "Apple",
+        "Orange",
+        "Cinnamon, clove"
+      ],
+      "color": "#A15A2A",
+      "slug": "spiced-cider"
+    },
+    {
+      "id": "pumpkin",
+      "name": "Pumpkin Spice",
+      "seasonId": "fall",
+      "season": "Fall",
+      "desc": "Warm and cozy, like the first cool evening. Orange peel and ginger over cinnamon, clove and nutmeg.",
+      "mc": "group[23952][4]",
+      "items": [
+        "Orange peel",
+        "Cinnamon sticks",
+        "Whole cloves",
+        "Dried ginger",
+        "Nutmeg"
+      ],
+      "notes": [
+        "Orange peel",
+        "Ginger",
+        "Cinnamon, nutmeg"
+      ],
+      "color": "#8C4A28",
+      "slug": "pumpkin-spice"
+    },
+    {
+      "id": "pear",
+      "name": "Orchard Pear",
+      "seasonId": "fall",
+      "season": "Fall",
+      "desc": "Soft and sweet. Pear slices and vanilla bean with a little cinnamon and orange peel.",
+      "mc": "group[23952][8]",
+      "items": [
+        "Pear slices",
+        "Vanilla bean",
+        "Cinnamon sticks",
+        "Orange peel"
+      ],
+      "notes": [
+        "Orange peel",
+        "Pear",
+        "Vanilla, cinnamon"
+      ],
+      "color": "#6E7340",
+      "slug": "orchard-pear"
+    },
+    {
+      "id": "lavender",
+      "name": "Lemon Lavender",
+      "seasonId": "spring",
+      "season": "Spring",
+      "desc": "Clean and calming. Lemon slices and lavender buds with a sprig of rosemary.",
+      "mc": "group[23953][16]",
+      "items": [
+        "Lemon slices",
+        "Lavender buds",
+        "Rosemary"
+      ],
+      "notes": [
+        "Lemon",
+        "Lavender",
+        "Rosemary"
+      ],
+      "color": "#9A88B0",
+      "slug": "lemon-lavender"
+    },
+    {
+      "id": "rose",
+      "name": "Rose Citrus",
+      "seasonId": "spring",
+      "season": "Spring",
+      "desc": "Fresh and floral. Rose petals and citrus peel with a touch of vanilla.",
+      "mc": "group[23953][32]",
+      "items": [
+        "Rose petals",
+        "Orange or grapefruit peel",
+        "Vanilla bean"
+      ],
+      "notes": [
+        "Citrus peel",
+        "Rose",
+        "Vanilla"
+      ],
+      "color": "#D48498",
+      "slug": "rose-citrus"
+    },
+    {
+      "id": "peach",
+      "name": "Peach Ginger",
+      "seasonId": "summer",
+      "season": "Summer",
+      "desc": "Juicy and bright. Dried peach and ginger with a handful of mint.",
+      "mc": "group[23954][64]",
+      "items": [
+        "Dried peach",
+        "Dried ginger",
+        "Mint"
+      ],
+      "notes": [
+        "Mint",
+        "Peach",
+        "Ginger"
+      ],
+      "color": "#F0A05A",
+      "slug": "peach-ginger"
+    },
+    {
+      "id": "berry",
+      "name": "Berry Mint",
+      "seasonId": "summer",
+      "season": "Summer",
+      "desc": "Sweet and cool. Dried berries with mint and a slice of lemon.",
+      "mc": "group[23954][128]",
+      "items": [
+        "Dried berries",
+        "Mint",
+        "Lemon slices"
+      ],
+      "notes": [
+        "Mint",
+        "Berries",
+        "Lemon"
+      ],
+      "color": "#4A9B88",
+      "slug": "berry-mint"
+    }
+  ]
+}
