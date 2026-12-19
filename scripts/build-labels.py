@@ -109,6 +109,19 @@ def wrap_centered(
     return y
 
 
+def text_centered_one(
+    draw, y: float, text: str, font, font_alt, fill, line_gap: int
+) -> float:
+    """Single centered line; uses alternate (usually smaller) font if needed."""
+    max_w = W - 2 * MARGIN
+    f = font
+    if draw.textlength(text, font=f) > max_w:
+        f = font_alt
+    tw = draw.textlength(text, font=f)
+    draw.text(((W - tw) / 2, y), text, font=f, fill=fill)
+    return y + line_gap
+
+
 def draw_label(s: dict, fonts) -> Image.Image:
     f_title, f_tag, f_body, f_sm, f_bold = fonts
     paper = (251, 248, 243)
@@ -122,11 +135,12 @@ def draw_label(s: dict, fonts) -> Image.Image:
 
     y = paste_logo(img)
     draw = ImageDraw.Draw(img)
-    y = text_centered(
+    y = text_centered_one(
         draw,
         y,
         "Small-batch simmer pot mixes · hand-layered just for you",
         f_tag,
+        f_sm,
         mute,
         58,
     )
@@ -141,36 +155,36 @@ def draw_label(s: dict, fonts) -> Image.Image:
 
     y = text_centered(draw, y, "Ingredients", f_bold, ink, 52)
     ing = ", ".join(s["items"]) if s["items"] else s["desc"]
-    y = wrap_centered(draw, y, ing, f_body, ink, 44, 48)
+    y = text_centered_one(draw, y, ing, f_body, f_sm, ink, 48)
     y += 30
 
     y = text_centered(draw, y, "Net weight", f_bold, ink, 52)
-    y = wrap_centered(
+    y = text_centered_one(
         draw,
         y,
-        "_____ oz (_____ g)  — fill in after you weigh a filled pouch",
+        "_____ oz (_____ g) — fill in after you weigh one filled pouch",
+        f_sm,
         f_sm,
         mute,
-        50,
         40,
     )
     y += 40
 
     y = text_centered(draw, y, "How to simmer", f_bold, ink, 52)
     steps = [
-        "1. Empty the entire pouch into a saucepan or small stockpot.",
-        "2. Add water until the pot is about two-thirds full.",
-        "3. Bring to a gentle simmer; keep heat low and add water as needed.",
-        "4. Stay in the kitchen while the pot is on. Never let it boil dry.",
+        "1. Empty the full pouch into a saucepan or stockpot.",
+        "2. Fill the pot about two-thirds with water.",
+        "3. Simmer gently on low heat; add water as needed.",
+        "4. Stay nearby—never let the pot boil dry.",
     ]
     for step in steps:
-        y = wrap_centered(draw, y, step, f_body, ink, 50, 44)
+        y = text_centered_one(draw, y, step, f_body, f_sm, ink, 44)
     y += 28
 
     y = text_centered(draw, y, "Simmer again (2–3 times)", f_bold, ink, 48)
     reuse = (
         "When you are finished, let the pot cool, cover it, and refrigerate. "
-        "Within a few days, add fresh water and simmer gently again. "
+        "When you want more scent, add fresh water and simmer gently again. "
         "Most mixes are lovely for 2–3 simmer sessions."
     )
     y = wrap_centered(draw, y, reuse, f_body, ink, 50, 44)
@@ -178,11 +192,15 @@ def draw_label(s: dict, fonts) -> Image.Image:
 
     draw.line((MARGIN, y, W - MARGIN, y), fill=(217, 208, 196), width=2)
     y += 48
-    warn = (
-        "For home fragrance only. Not for consumption. "
-        "Keep out of reach of children and pets."
+    y = text_centered_one(
+        draw,
+        y,
+        "For home fragrance only. Not for consumption. Keep out of reach of children and pets.",
+        f_sm,
+        f_sm,
+        mute,
+        42,
     )
-    y = wrap_centered(draw, y, warn, f_sm, mute, 52, 42)
     y += 24
 
     footer_y = H - MARGIN - 130
@@ -197,10 +215,11 @@ def draw_label(s: dict, fonts) -> Image.Image:
         mute,
         42,
     )
-    text_centered(
+    text_centered_one(
         draw,
         footer_y + 84,
         "Add your business address here before selling (required on food packaging).",
+        f_sm,
         f_sm,
         mute,
         42,
