@@ -1,6 +1,6 @@
 # Little Simmer Co.
 
-Website for Little Simmer Co., small-batch simmer pot mixes in 16 oz mason jars.
+Website for Little Simmer Co., small-batch simmer pot mixes in clear-front pouches.
 
 This is a single static page: `index.html`. There is nothing to build or install.
 
@@ -35,13 +35,21 @@ Ways to preview the new site:
 
 ## Mailchimp signup
 
-The preorder form posts straight to your Mailchimp audience (the address is `MAILCHIMP_ACTION` near the bottom of `index.html`). It sends first name, last name, email and the jar choices. Mailchimp's hidden spam-protection field is included, so leave it in.
+The preorder form posts straight to your Mailchimp audience (the address is `MAILCHIMP_ACTION` near the bottom of `index.html`). It sends first name, last name, email and scent choices. Mailchimp's hidden spam-protection field is included, so leave it in.
+
+## Pouch labels
+
+Printable back-panel labels for each scent live in `labels/`. See `labels/README.md`. Regenerate after ingredient changes:
+
+```sh
+python3 scripts/build-labels.py
+```
 
 Each scent in the current season file has a Mailchimp field, such as `group[23951][1]`. The correct group fields for Winter, Fall, Spring, and Summer are already set in each file under `seasons/`. If you add or rename a scent in Mailchimp, update that field and the scent name in the matching season file, then start the season again.
 
 ## Starting a season
 
-The live page reads one file: `season.js`. That file holds the current season’s announcement, headings, colors, two scents, and Mailchimp jar choices.
+The live page reads one file: `season.js`. That file holds the current season’s announcement, headings, colors, two scents, and Mailchimp scent choices.
 
 Ready season packs live in `seasons/`:
 
@@ -68,7 +76,7 @@ When you start a season or use `?preview=`, the page updates:
 
 - Announcement bar, hero, collection headings, and signup copy
 - Season colors, scent cards, and hero color panels
-- Mailchimp jar checkboxes and group fields for that season
+- Mailchimp scent checkboxes and group fields for that season
 - Meta description tags in the browser
 
 ### What you still do when publishing

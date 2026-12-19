@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Simmer Co. · pouch label preview</title>
+<style>
+  body { margin: 0; background: #e8e2d9; font-family: system-ui, sans-serif; color: #2b2622; }
+  header { padding: 24px 32px; background: #f4efe7; border-bottom: 1px solid #d9d0c4; }
+  h1 { font-size: 1.25rem; font-weight: 600; margin: 0 0 8px; }
+  p { margin: 0; color: #6f675f; max-width: 40rem; line-height: 1.5; }
+  main { padding: 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px; }
+  figure { margin: 0; background: #fbf8f3; border: 1px solid #d9d0c4; padding: 16px; }
+  figcaption { font-size: 0.9rem; font-weight: 600; margin-bottom: 12px; }
+  img { width: 100%; height: auto; display: block; border: 1px solid #d9d0c4; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pouch back labels (draft)</h1>
+  <p>Run <code>python3 scripts/build-labels.py</code> after editing scents. Fill in net weight and your business address before printing.</p>
+</header>
+<main id="grid"></main>
+<script>
+var labels = [
+  ["cranberry-orange.png", "Winter · Cranberry Orange"],
+  ["spiced-cider.png", "Winter · Spiced Cider"],
+  ["pumpkin-spice.png", "Fall · Pumpkin Spice"],
+  ["orchard-pear.png", "Fall · Orchard Pear"],
+  ["lemon-lavender.png", "Spring · Lemon Lavender"],
+  ["rose-citrus.png", "Spring · Rose Citrus"],
+  ["peach-ginger.png", "Summer · Peach Ginger"],
+  ["berry-mint.png", "Summer · Berry Mint"]
+];
+document.getElementById("grid").innerHTML = labels.map(function (row) {
+  return '<figure><figcaption>' + row[1] + '</figcaption><img src="pouch-back/' + row[0] + '" alt="' + row[1] + ' label"></figure>';
+}).join("");
+</script>
+</body>
+</html>
