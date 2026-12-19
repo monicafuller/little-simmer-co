@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Build printable pouch-back labels (PNG + SVG) for every scent in seasons/*.js."""
 import re
+import sys
 import textwrap
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from season_scents import load_all_scents, slug  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
-SEASONS = ROOT / "seasons"
 OUT = ROOT / "labels" / "pouch-back"
 LOGO = ROOT / "brand" / "logo-horizontal-light.png"
 FONT_DIR = Path("/tmp/ls-fonts")
@@ -51,41 +54,6 @@ def paste_logo(img: Image.Image) -> int:
     layer.paste(logo, (x, y), logo)
     img.paste(layer.convert("RGB"))
     return y + nh + 36
-
-
-def parse_scents(path: Path):
-    text = path.read_text(encoding="utf-8")
-    season_m = re.search(r'name:\s*"([^"]+)"', text)
-    season = season_m.group(1) if season_m else path.stem
-    scents = []
-    for block in re.finditer(r"\{[^{}]*id:\s*\"([^\"]+)\"[^{}]*\}", text, re.DOTALL):
-        chunk = block.group(0)
-        if "mc:" not in chunk or "name:" not in chunk:
-            continue
-
-        def g(key):
-            m = re.search(rf'{key}:\s*"([^"]*)"', chunk)
-            return m.group(1) if m else ""
-
-        items_m = re.search(r"items:\s*\[([^\]]+)\]", chunk)
-        items = []
-        if items_m:
-            items = re.findall(r'"([^"]*)"', items_m.group(1))
-        scents.append(
-            {
-                "id": g("id"),
-                "name": g("name"),
-                "season": season,
-                "desc": g("desc"),
-                "color": g("color") or "#7A3040",
-                "items": items,
-            }
-        )
-    return scents
-
-
-def slug(name: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
 def hex_rgb(code: str):
@@ -230,23 +198,23 @@ def draw_label(s: dict, fonts) -> Image.Image:
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     fonts = load_fonts()
-    seen = {}
-    for path in sorted(SEASONS.glob("*.js")):
-        for scent in parse_scents(path):
-            key = slug(scent["name"])
-            if key in seen:
-                continue
-            seen[key] = scent
-            img = draw_label(scent, fonts)
-            out = OUT / f"{key}.png"
-            img.save(out, "PNG", optimize=True)
-            print(out.relative_to(ROOT))
+    scents = load_all_scents()
+    for scent in scents:
+        key = slug(scent["name"])
+        img = draw_label(scent, fonts)
+        out = OUT / f"{key}.png"
+        img.save(out, "PNG", optimize=True)
+        print(out.relative_to(ROOT))
 
     manifest = ROOT / "labels" / "scents.json"
     import json
 
-    manifest.write_text(json.dumps(list(seen.values()), indent=2) + "\n", encoding="utf-8")
+    manifest.write_text(json.dumps(scents, indent=2) + "\n", encoding="utf-8")
     print(manifest.relative_to(ROOT))
+
+    import build_scent_guide
+
+    build_scent_guide.main()
 
 
 if __name__ == "__main__":

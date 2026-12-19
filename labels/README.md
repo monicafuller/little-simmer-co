@@ -10,7 +10,7 @@ After you change a scent name or ingredient list in `seasons/*.js`:
 python3 scripts/build-labels.py
 ```
 
-PNG files are written to `labels/pouch-back/`. Open `labels/preview.html` in a browser to review all eight scents.
+PNG files are written to `labels/pouch-back/`. Open `labels/preview.html` in a browser to review all eight scents. For a full ingredient table across all seasons, see **`../scents/index.html`** (live: **littlesimmerco.com/scents/**) or `../scents/INGREDIENTS.md`.
 
 ## Before you sell
 
